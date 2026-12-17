@@ -1,0 +1,553 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Digital Agency provides modern websites and digital solutions for growing businesses.">
+    <title>Digital Agency | Digital Solutions</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #080d18;
+            color: #ffffff;
+            line-height: 1.6;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px 8%;
+            border-bottom: 1px solid #1d293b;
+        }
+
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #65a5ff;
+        }
+
+        nav a {
+            color: #cbd5e1;
+            text-decoration: none;
+            margin-left: 25px;
+            font-size: 14px;
+        }
+
+        nav a:hover {
+            color: #65a5ff;
+        }
+
+        .hero {
+            min-height: 570px;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 80px 20px;
+            background: radial-gradient(circle at top, #172d50, #080d18 65%);
+        }
+
+        .tag {
+            color: #65a5ff;
+            border: 1px solid #31598e;
+            padding: 7px 16px;
+            border-radius: 30px;
+            margin-bottom: 25px;
+            font-size: 13px;
+        }
+
+        .hero h1 {
+            font-size: clamp(38px, 7vw, 68px);
+            line-height: 1.1;
+            max-width: 850px;
+            margin-bottom: 25px;
+        }
+
+        .hero h1 span {
+            color: #65a5ff;
+        }
+
+        .hero p {
+            color: #aab7ca;
+            max-width: 600px;
+            margin-bottom: 35px;
+        }
+
+        .btn {
+            display: inline-block;
+            background: #3478ed;
+            color: white;
+            padding: 14px 27px;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+
+        .btn:hover {
+            background: #5593ff;
+            transform: translateY(-3px);
+        }
+
+        section {
+            padding: 85px 8%;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 45px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 12px;
+        }
+
+        .section-title p {
+            color: #9ba9bd;
+        }
+
+        .services {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+            gap: 22px;
+        }
+
+        .card {
+            background: #111c2e;
+            border: 1px solid #263750;
+            padding: 30px;
+            border-radius: 14px;
+            transition: 0.3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            border-color: #4388ed;
+        }
+
+        .card .icon {
+            font-size: 35px;
+            margin-bottom: 15px;
+        }
+
+        .card h3 {
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            color: #aab7ca;
+            font-size: 14px;
+        }
+
+        .about {
+            text-align: center;
+            background: #0c1423;
+        }
+
+        .about p {
+            max-width: 700px;
+            margin: auto;
+            color: #aab7ca;
+        }
+
+        .contact {
+            text-align: center;
+        }
+
+        .contact p {
+            color: #aab7ca;
+            margin: 15px 0 30px;
+        }
+
+        footer {
+            text-align: center;
+            padding: 25px;
+            border-top: 1px solid #1d293b;
+            color: #8492a8;
+            font-size: 13px;
+        }
+
+        @media (max-width: 600px) {
+            header {
+                flex-direction: column;
+                gap: 15px;
+            }
+
+            nav a {
+                margin: 0 8px;
+                font-size: 12px;
+            }
+
+            .hero {
+                min-height: 480px;
+            }
+
+            section {
+                padding: 65px 6%;
+            }
+        }
+
+/* DIGITAL AGENCY CATALOG */
+
+.catalog {
+  background: #080d18;
+  padding: 85px 8%;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 24px;
+}
+
+.catalog-card {
+  background: #111c2e;
+  border: 1px solid #263750;
+  border-radius: 15px;
+  padding: 28px;
+  transition: 0.3s;
+}
+
+.catalog-card:hover {
+  transform: translateY(-6px);
+  border-color: #4388ed;
+}
+
+.catalog-card .catalog-icon {
+  font-size: 38px;
+  margin-bottom: 18px;
+}
+
+.catalog-card h3 {
+  margin-bottom: 12px;
+  color: #ffffff;
+}
+
+.catalog-card p {
+  color: #aab7ca;
+  font-size: 14px;
+  margin-bottom: 20px;
+}
+
+.catalog-price {
+  color: #65a5ff;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+
+.catalog-btn {
+  display: inline-block;
+  padding: 10px 18px;
+  background: #3478ed;
+  border-radius: 7px;
+  color: white;
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.catalog-btn:hover {
+  background: #5593ff;
+}
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <div class="logo">Digital Agency.</div>
+<nav>
+  <a href="#home">Beranda</a>
+  <a href="#products">Produk</a>
+  <a href="#services">Layanan</a>
+  <a href="#about">Tentang</a>
+  <a href="#contact">Kontak</a>
+</nav>
+    </header>
+
+    <main>
+        <section class="hero" id="home">
+            <div class="tag">SOLUSI DIGITAL UNTUK BISNIS ANDA</div>
+
+            <h1>
+                  Membangun Masa Depan dengan
+                 <span>Solusi Digital.</span>
+            </h1>
+
+            <p>
+  Kami membantu bisnis berkembang melalui website modern,
+  solusi berbasis AI, dan produk digital inovatif.
+</p>
+            
+
+            <a href="#services" class="btn">Jelajahi Layanan Kami</a>
+        </section>
+
+        <section id="services">
+            <div class="section-title">
+                <h2>Layanan Kami</h2>
+                <p>Digital solutions designed for modern businesses.</p>
+            </div>
+
+            <div class="services">
+
+                <div class="card">
+                    <div class="icon">🌐</div>
+                    <h3>Website Development</h3>
+                    <p>
+                        Modern, responsive, and professional websites
+                        for businesses and personal brands.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">🤖</div>
+                    <h3>AI Solutions</h3>
+                    <p>
+                        Smart AI-powered tools and automation
+                        to improve business productivity.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">⚡</div>
+                    <h3>Digital Automation</h3>
+                    <p>
+                        Streamline repetitive tasks with
+                        efficient digital workflows.
+                    </p>
+                </div>
+
+                <div class="card">
+                    <div class="icon">📦</div>
+                    <h3>Digital Products</h3>
+                    <p>
+                        Useful digital products designed
+                        to support businesses and creators.
+                    </p>
+                </div>
+
+            </div>
+        </section>
+
+<section class="catalog" id="products">
+  <div class="section-title">
+    <h2>Produk Digital Kami</h2>
+    <p>Solusi digital praktis untuk membantu bisnis berkembang.</p>
+  </div>
+
+  <div class="catalog-grid">
+
+    <div class="catalog-card">
+      <div class="catalog-icon">🌐</div>
+      <h3>Template Website</h3>
+      <p>Template website profesional untuk bisnis dan personal branding.</p>
+      <div class="catalog-price">Rp99.000</div>
+      <a href="#contact" class="catalog-btn">Pesan Sekarang</a>
+    </div>
+
+    <div class="catalog-card">
+      <div class="catalog-icon">📊</div>
+      <h3>Template Bisnis</h3>
+      <p>Template dokumen dan perencanaan untuk kebutuhan bisnis.</p>
+      <div class="catalog-price">Rp49.000</div>
+      <a href="#contact" class="catalog-btn">Pesan Sekarang</a>
+    </div>
+
+    <div class="catalog-card">
+      <div class="catalog-icon">🤖</div>
+      <h3>Prompt AI Premium</h3>
+      <p>Kumpulan prompt AI untuk meningkatkan produktivitas.</p>
+      <div class="catalog-price">Rp39.000</div>
+      <a href="#contact" class="catalog-btn">Pesan Sekarang</a>
+    </div>
+
+    <div class="catalog-card">
+      <div class="catalog-icon">📚</div>
+      <h3>E-book Digital</h3>
+      <p>Panduan digital untuk belajar teknologi dan bisnis online.</p>
+      <div class="catalog-price">Rp29.000</div>
+      <a href="#contact" class="catalog-btn">Pesan Sekarang</a>
+    </div>
+
+  </div>
+</section>
+
+    
+<section class="catalog" id="professional-services">
+  <div class="section-title">
+    <h2>Layanan Profesional Kami</h2>
+    <p>Kembangkan bisnis Anda dengan solusi digital profesional.</p>
+  </div>
+
+  <div class="catalog-grid">
+
+    <div class="catalog-card">
+      <div class="catalog-icon">🌐</div>
+      <h3>Website Development</h3>
+      <p>Pembuatan website profesional, modern, dan responsif.</p>
+      <div class="catalog-price">Mulai Rp500.000</div>
+      <a href="#contact" class="catalog-btn">Pesan Layanan</a>
+    </div>
+
+    <div class="catalog-card">
+      <div class="catalog-icon">🤖</div>
+      <h3>AI Chatbot Development</h3>
+      <p>Chatbot AI untuk membantu pelayanan pelanggan bisnis.</p>
+      <div class="catalog-price">Mulai Rp300.000</div>
+      <a href="#contact" class="catalog-btn">Pesan Layanan</a>
+    </div>
+
+    <div class="catalog-card">
+      <div class="catalog-icon">⚡</div>
+      <h3>Business Automation</h3>
+      <p>Automasi pekerjaan bisnis agar lebih efisien.</p>
+      <div class="catalog-price">Mulai Rp250.000</div>
+      <a href="#contact" class="catalog-btn">Pesan Layanan</a>
+    </div>
+
+    <div class="catalog-card">
+      <div class="catalog-icon">🎨</div>
+      <h3>Graphic Design &amp; Branding</h3>
+      <p>Desain visual dan identitas merek profesional.</p>
+      <div class="catalog-price">Mulai Rp150.000</div>
+      <a href="#contact" class="catalog-btn">Pesan Layanan</a>
+    </div>
+
+  </div>
+</section>
+    <section class="about" id="about">
+            <div class="section-title">
+                <h2>Tentang Digital Agency</h2>
+            </div>
+
+            <p>
+                Digital Agency is a digital solutions company focused
+                on helping individuals and businesses adapt to the
+                modern digital world through technology, creativity,
+                and innovation.
+            </p>
+        </section>
+
+        <section class="contact" id="contact">
+            <div class="section-title">
+                <h2>Let's Work Together</h2>
+                <p>
+                    Have a project in mind? Let's build something great.
+                </p>
+            </div>
+
+            <a href="mailto:YOUR_EMAIL@example.com" class="btn">
+                Contact Us
+            </a>
+        </section>
+    </main>
+
+    <footer>
+        © 2026 Digital Agency. All rights reserved.
+    </footer>
+
+<section class="catalog" id="custom-order">
+  <div class="section-title">
+    <h2>Pesan Layanan Khusus</h2>
+    <p>Ceritakan kebutuhan proyek Anda kepada tim Digital Agency.</p>
+  </div>
+
+  <div class="card" style="max-width:600px;margin:auto;">
+    <form id="orderForm">
+
+      <label>Nama Lengkap</label>
+      <input type="text" id="nama" required
+        placeholder="Masukkan nama Anda"
+        style="width:100%;padding:13px;margin:10px 0 20px;border-radius:7px;">
+
+      <label>Nomor WhatsApp</label>
+      <input type="tel" id="telepon" required
+        placeholder="08xxxxxxxxxx"
+        style="width:100%;padding:13px;margin:10px 0 20px;border-radius:7px;">
+
+      <label>Jenis Layanan</label>
+      <select id="layanan" required
+        style="width:100%;padding:13px;margin:10px 0 20px;border-radius:7px;">
+        <option value="">Pilih layanan</option>
+        <option>Website Development</option>
+        <option>AI Chatbot Development</option>
+        <option>Business Automation</option>
+        <option>Graphic Design &amp; Branding</option>
+        <option>Lainnya</option>
+      </select>
+
+      <label>Deskripsi Proyek</label>
+      <textarea id="deskripsi" required
+        placeholder="Jelaskan kebutuhan proyek Anda..."
+        style="width:100%;padding:13px;margin:10px 0 20px;border-radius:7px;min-height:120px;"></textarea>
+
+      <button type="submit" class="btn"
+        style="border:none;cursor:pointer;width:100%;">
+        Kirim Permintaan
+      </button>
+
+    </form>
+  </div>
+</section>
+
+<script>
+const nomorWhatsApp = "6285788847367";
+
+document.querySelectorAll(".catalog-btn").forEach((tombol) => {
+  tombol.addEventListener("click", function(e) {
+    e.preventDefault();
+
+    const kartu = this.closest(".catalog-card");
+    const namaProduk = kartu.querySelector("h3").textContent;
+    const harga = kartu.querySelector(".catalog-price").textContent;
+
+    const pesan = `Halo Digital Agency! Saya tertarik memesan ${namaProduk}. Harga: ${harga}. Mohon informasi lebih lanjut.`;
+
+    const url = `https://wa.me/${nomorWhatsApp}?text=${encodeURIComponent(pesan)}`;
+
+    window.open(url, "_blank");
+  });
+});
+
+const orderForm = document.getElementById("orderForm");
+if (orderForm) {
+  orderForm.addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nama = document.getElementById("nama").value;
+    const telepon = document.getElementById("telepon").value;
+    const layanan = document.getElementById("layanan").value;
+    const deskripsi = document.getElementById("deskripsi").value;
+
+    const pesan =
+      `Halo Digital Agency!\n\n` +
+      `Saya ingin memesan layanan.\n\n` +
+      `Nama: ${nama}\n` +
+      `WhatsApp: ${telepon}\n` +
+      `Layanan: ${layanan}\n` +
+      `Detail Proyek: ${deskripsi}`;
+
+    const url =
+      `https://wa.me/6285788847367?text=${encodeURIComponent(pesan)}`;
+
+    window.open(url, "_blank");
+  });
+}
+</script>
+
+</body>
+</html>
