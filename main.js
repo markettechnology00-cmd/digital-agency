@@ -68,16 +68,47 @@
         firstInvalid.focus();
         return;
       }
-      var d = new FormData(form);
-      var pesan = "Halo Digital Agency!\n\nSaya ingin memesan layanan.\n\n" +
-        "Nama: " + d.get("nama") + "\n" +
-        "WhatsApp: " + d.get("telepon") + "\n" +
-        "Layanan: " + d.get("layanan") + "\n" +
-        "Detail Proyek: " + d.get("deskripsi");
-      window.open(waUrl(pesan), "_blank", "noopener,noreferrer");
-      status.className = "form-status ok";
-      status.textContent = "WhatsApp dibuka dengan pesan Anda. Tekan kirim di WhatsApp untuk menyelesaikan.";
-      form.reset();
+      
+var d = new FormData(form);
+
+var pesan = "Halo Digital Agency!\n\n" +
+  "Nama: " + d.get("nama") + "\n" +
+  "WhatsApp: " + d.get("telepon") + "\n" +
+  "Layanan: " + d.get("layanan") + "\n" +
+  "Detail Proyek: " + d.get("deskripsi");
+
+d.append("access_key", "74437d36-2bfc-4ef7-b4c6-770d262407c4");
+d.append("subject", "Pesanan Baru - Digital Agency");
+
+var waTab = window.open("about:blank", "_blank");
+
+fetch("https://api.web3forms.com/submit", {
+  method: "POST",
+  body: d
+})
+.then(function(response) {
+  return response.json();
+})
+.then(function(result) {
+  if (result.success) {
+    status.className = "form-status ok";
+    status.textContent = "Pesanan berhasil dikirim ke email! WhatsApp akan dibuka.";
+    if (waTab) {
+      waTab.location.href = waUrl(pesan);
+    }
+    form.reset();
+  } else {
+    if (waTab) waTab.close();
+    status.className = "form-status error";
+    status.textContent = "Email gagal dikirim. Silakan coba lagi.";
+  }
+})
+.catch(function() {
+  if (waTab) waTab.close();
+  status.className = "form-status error";
+  status.textContent = "Koneksi bermasalah. Silakan coba lagi.";
+});
+
     });
   }
 
