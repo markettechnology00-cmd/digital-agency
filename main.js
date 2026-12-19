@@ -5,10 +5,13 @@
   // Pengaturan: ubah nomor di satu tempat saja (format internasional, tanpa +).
   var CONFIG = {
   whatsappNumber: "628578847367",
-  supabaseUrl: "https://gesuufdoldlezdgythwr.supabase.co/rest/v1/",
+  supabaseUrl: "https://gesuufdoldlezdgythwr.supabase.co",
   supabaseKey: "sb_publishable_w-KBjGnv2ZB9fiamUFMQyA_3g2Qj1rk"
 };
-  var WA_BASE = "https://wa.me/" + CONFIG.whatsappNumber;
+  var supabaseClient = window.supabase.createClient(
+  CONFIG.supabaseUrl,
+  CONFIG.supabaseKey
+);var WA_BASE = "https://wa.me/" + CONFIG.whatsappNumber;
 
   function waUrl(text) {
     return WA_BASE + "?text=" + encodeURIComponent(text);
