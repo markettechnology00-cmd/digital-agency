@@ -1,0 +1,106 @@
+
+* {
+	box-sizing: border-box;
+	margin: 0;
+	padding: 0;
+}
+
+body {
+	font-family: Arial, sans-serif;
+	background: #080f20;
+	color: #f4f7ff;
+	min-height: 100vh;
+	padding: 30px;
+}
+
+#loginSection {
+	width: 100%;
+	max-width: 420px;
+	margin: 100px auto;
+	padding: 35px;
+	background: #111d35;
+	border: 1px solid #263b60;
+	border-radius: 18px;
+}
+
+h1 {
+	color: #62a8ff;
+	margin-bottom: 20px;
+}
+
+h2 {
+	margin-bottom: 20px;
+}
+
+input {
+	width: 100%;
+	padding: 14px;
+	margin-bottom: 15px;
+	border: 1px solid #344765;
+	border-radius: 9px;
+	background: #091326;
+	color: white;
+}
+
+button {
+	padding: 13px 20px;
+	border: none;
+	border-radius: 9px;
+	background: #2878ed;
+	color: white;
+	font-weight: bold;
+	cursor: pointer;
+}
+
+button:hover {
+	background: #4794ff;
+}
+
+#loginForm button {
+	width: 100%;
+}
+
+#dashboardSection {
+	max-width: 1100px;
+	margin: auto;
+}
+
+header {
+	display: flex;
+	justify-content: space-between;
+	align-items: center;
+	gap: 15px;
+	margin-bottom: 35px;
+}
+
+section {
+	background: #111d35;
+	border: 1px solid #263b60;
+	border-radius: 15px;
+	padding: 25px;
+	margin-bottom: 20px;
+}
+
+#totalOrders {
+	color: #62a8ff;
+	font-size: 28px;
+}
+
+#ordersList {
+	overflow-x: auto;
+	line-height: 1.8;
+}
+
+[hidden] {
+	display: none !important;
+}
+
+@media (max-width: 600px) {
+	body {
+		padding: 15px;
+	}
+
+	header {
+		align-items: flex-start;
+	}
+}

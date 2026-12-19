@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Digital Agency</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="stylesheet" href="admin.css">
+</head>
+<body>
+
+  <div id="loginSection">
+    <h1>Digital Agency</h1>
+    <h2>Admin Login</h2>
+
+    <form id="loginForm">
+      <input
+        type="email"
+        id="email"
+        placeholder="Email admin"
+        required
+      >
+
+      <input
+        type="password"
+        id="password"
+        placeholder="Password"
+        required
+      >
+
+      <button type="submit">Login</button>
+      <p id="loginMessage"></p>
+    </form>
+  </div>
+
+  <main id="dashboardSection" hidden>
+    <header>
+      <h1>Dashboard Admin</h1>
+      <button id="logoutButton">Logout</button>
+    </header>
+
+    <section>
+      <h2>Ringkasan Pesanan</h2>
+      <p>Total pesanan: <strong id="totalOrders">0</strong></p>
+    </section>
+
+    <section>
+      <h2>Daftar Pesanan</h2>
+      <div id="ordersList">Memuat pesanan...</div>
+    </section>
+  </main>
+
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="admin.js"></script>
+</body>
+</html>
