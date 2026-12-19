@@ -1,13 +1,16 @@
+
 /* DIGITAL AGENCY - MAIN.JS */
 (function () {
   "use strict";
 
+  // KONFIGURASI
   var CONFIG = {
     whatsappNumber: "628578847367",
     supabaseUrl: "https://gesuufdoldlezdgythwr.supabase.co",
     supabaseKey: "sb_publishable_w-KBjGnv2ZB9fiamUFMQyA_3g2Qj1rk"
   };
 
+  // KONEKSI SUPABASE
   var supabaseClient = null;
 
   if (
@@ -40,7 +43,10 @@
   // TOMBOL PESAN PRODUK / LAYANAN
   document.querySelectorAll(".wa-order").forEach(function (button) {
     button.addEventListener("click", function () {
-      var card = button.closest(".product-card, .service-card, .card");
+      var card = button.closest(
+        ".product-card, .service-card, .card"
+      );
+
       if (!card) return;
 
       var name = card.querySelector("h3");
@@ -61,7 +67,9 @@
 
   // TOMBOL CHAT WHATSAPP
   document.querySelectorAll(".wa-chat").forEach(function (button) {
-    button.href = waUrl("Halo Digital Agency! Saya ingin bertanya.");
+    button.href = waUrl(
+      "Halo Digital Agency! Saya ingin bertanya."
+    );
     button.target = "_blank";
     button.rel = "noopener";
   });
@@ -70,7 +78,7 @@
   var form = document.getElementById("orderForm");
   var status = document.getElementById("formStatus");
 
-  if (form) {
+  if (form && status) {
     form.addEventListener("submit", async function (e) {
       e.preventDefault();
 
@@ -80,7 +88,8 @@
       }
 
       if (!supabaseClient) {
-        status.textContent = "Koneksi database belum tersedia. Periksa pemuatan Supabase.";
+        status.textContent =
+          "Koneksi database belum tersedia. Periksa pemuatan Supabase.";
         status.className = "form-status error";
         return;
       }
@@ -101,9 +110,11 @@
         "Detail Proyek: " + deskripsi;
 
       var submitButton = form.querySelector('[type="submit"]');
-      var originalText = submitButton ? submitButton.textContent : "";
+      var originalText = submitButton
+        ? submitButton.textContent
+        : "";
 
-      // Membuka tab WhatsApp saat pengguna mengirim form
+      // Buka tab WhatsApp agar tidak terhalang popup blocker
       var waTab = window.open("about:blank", "_blank");
 
       if (submitButton) {
@@ -114,8 +125,10 @@
       status.textContent = "Sedang menyimpan pesanan...";
       status.className = "form-status";
 
+      var databaseSaved = false;
+
       try {
-        // SIMPAN KE SUPABASE
+        // 1. SIMPAN PESANAN KE SUPABASE
         var result = await supabaseClient
           .from("orders")
           .insert([{
@@ -126,40 +139,59 @@
           }]);
 
         if (result.error) {
-          throw new Error("Database: " + result.error.message);
+          throw new Error(result.error.message);
         }
 
-        // KIRIM EMAIL WEB3FORMS
-        var response = await fetch(
-          "https://api.web3forms.com/submit",
-          {
-            method: "POST",
-            body: data
-          }
-        );
+        databaseSaved = true;
 
-        var emailResult = await response.json();
+        // 2. KIRIM EMAIL MELALUI WEB3FORMS
+        var emailSent = false;
 
-        // BUKA WHATSAPP
+        try {
+          var response = await fetch(
+            "https://api.web3forms.com/submit",
+            {
+              method: "POST",
+              body: data
+            }
+          );
+
+          var emailResult = await response.json();
+          emailSent = response.ok && emailResult.success === true;
+
+        } catch (emailError) {
+          emailSent = false;
+        }
+
+        // 3. BUKA WHATSAPP
         if (waTab && !waTab.closed) {
           waTab.location.href = waUrl(pesan);
-        } else {
-          status.innerHTML =
-            "Pesanan tersimpan. " +
-            '<a href="' + waUrl(pesan) +
-            '" target="_blank" rel="noopener">Klik untuk membuka WhatsApp</a>';
         }
 
-        if (emailResult.success) {
-          status.textContent =
-            "Pesanan berhasil disimpan dan dikirim ke email. WhatsApp akan dibuka.";
-          status.className = "form-status ok";
-        } else {
-          status.textContent =
-            "Pesanan berhasil disimpan ke database, tetapi email gagal dikirim.";
-          status.className = "form-status error";
+        // 4. TAMPILKAN STATUS
+        status.textContent = databaseSaved
+          ? (
+              emailSent
+                ? "Pesanan berhasil disimpan ke database dan dikirim ke email."
+                : "Pesanan berhasil disimpan ke database, tetapi email gagal dikirim."
+            )
+          : "Pesanan belum berhasil diproses.";
+
+        status.className = emailSent
+          ? "form-status ok"
+          : "form-status error";
+
+        // Tautan WhatsApp cadangan jika popup diblokir
+        if (!waTab || waTab.closed) {
+          var waLink = document.createElement("a");
+          waLink.href = waUrl(pesan);
+          waLink.target = "_blank";
+          waLink.rel = "noopener";
+          waLink.textContent = " Klik untuk membuka WhatsApp";
+          status.appendChild(waLink);
         }
 
+        // Kosongkan formulir setelah pesanan tersimpan
         form.reset();
 
       } catch (error) {
@@ -167,8 +199,10 @@
           waTab.close();
         }
 
-        status.textContent =
-          "Gagal memproses pesanan: " + error.message;
+        status.textContent = databaseSaved
+          ? "Pesanan sudah tersimpan, tetapi terjadi masalah: " + error.message
+          : "Gagal menyimpan pesanan: " + error.message;
+
         status.className = "form-status error";
 
       } finally {
