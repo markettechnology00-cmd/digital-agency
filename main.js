@@ -3,7 +3,11 @@
   "use strict";
 
   // Pengaturan: ubah nomor di satu tempat saja (format internasional, tanpa +).
-  var CONFIG = { whatsappNumber: "6285788847367" };
+  var CONFIG = {
+  whatsappNumber: "628578847367",
+  supabaseUrl: "https://gesuufdoldlezdgythwr.supabase.co/rest/v1/",
+  supabaseKey: "sb_publishable_w-KBjGnv2ZB9fiamUFMQyA_3g2Qj1rk"
+};
   var WA_BASE = "https://wa.me/" + CONFIG.whatsappNumber;
 
   function waUrl(text) {
@@ -52,8 +56,8 @@
   // (Web3Forms akan ditambahkan di tahap berikutnya.)
   var form = document.getElementById("orderForm");
   var status = document.getElementById("formStatus");
-  if (form) {
-    form.addEventListener("submit", function (e) {
+  if (form)
+     {form.addEventListener("submit", async function (e) {
       e.preventDefault();
       var fields = form.querySelectorAll("input, select, textarea");
       var firstInvalid = null;
@@ -70,17 +74,20 @@
       }
       
 var d = new FormData(form);
+var { error: dbError } = await supabaseClient
+  .from("orders")
+  .insert([{
+    nama: d.get("nama"),
+    telepon: d.get("telepon"),
+    layanan: d.get("layanan"),
+    deskripsi: d.get("deskripsi")
+  }]);
 
-var pesan = "Halo Digital Agency!\n\n" +
-  "Nama: " + d.get("nama") + "\n" +
-  "WhatsApp: " + d.get("telepon") + "\n" +
-  "Layanan: " + d.get("layanan") + "\n" +
-  "Detail Proyek: " + d.get("deskripsi");
-
-d.append("access_key", "74437d36-2bfc-4ef7-b4c6-770d262407c4");
-d.append("subject", "Pesanan Baru - Digital Agency");
-
-var waTab = window.open("about:blank", "_blank");
+if (dbError) {
+  status.className = "form-status error";
+  status.textContent = "Gagal menyimpan pesanan: " + dbError.message;
+  return;
+}
 
 fetch("https://api.web3forms.com/submit", {
   method: "POST",
