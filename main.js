@@ -1,128 +1,190 @@
-/* Digital Agency - main.js */
+/* DIGITAL AGENCY - MAIN.JS */
 (function () {
   "use strict";
 
-  // Pengaturan: ubah nomor di satu tempat saja (format internasional, tanpa +).
   var CONFIG = {
-  whatsappNumber: "628578847367",
-  supabaseUrl: "https://gesuufdoldlezdgythwr.supabase.co",
-  supabaseKey: "sb_publishable_w-KBjGnv2ZB9fiamUFMQyA_3g2Qj1rk"
-};
-  var supabaseClient = window.supabase.createClient(
-  CONFIG.supabaseUrl,
-  CONFIG.supabaseKey
-);var WA_BASE = "https://wa.me/" + CONFIG.whatsappNumber;
+    whatsappNumber: "628578847367",
+    supabaseUrl: "https://gesuufdoldlezdgythwr.supabase.co",
+    supabaseKey: "sb_publishable_w-KBjGnv2ZB9fiamUFMQyA_3g2Qj1rk"
+  };
 
-  function waUrl(text) {
-    return WA_BASE + "?text=" + encodeURIComponent(text);
+  var supabaseClient = null;
+
+  if (
+    window.supabase &&
+    typeof window.supabase.createClient === "function"
+  ) {
+    supabaseClient = window.supabase.createClient(
+      CONFIG.supabaseUrl,
+      CONFIG.supabaseKey
+    );
   }
 
-  // Menu mobile
-  var toggle = document.querySelector(".nav-toggle");
-  var nav = document.getElementById("site-nav");
-  if (toggle && nav) {
-    var setMenu = function (open) {
-      nav.classList.toggle("open", open);
-      toggle.setAttribute("aria-expanded", String(open));
-      toggle.setAttribute("aria-label", open ? "Tutup menu" : "Buka menu");
-    };
-    toggle.addEventListener("click", function () {
-      setMenu(!nav.classList.contains("open"));
-    });
-    nav.addEventListener("click", function (e) {
-      if (e.target.tagName === "A") setMenu(false);
-    });
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") setMenu(false);
+  var WA_BASE = "https://wa.me/" + CONFIG.whatsappNumber;
+
+  function waUrl(message) {
+    return WA_BASE + "?text=" + encodeURIComponent(message);
+  }
+
+  // MENU MOBILE
+  var menuToggle = document.querySelector(".menu-toggle");
+  var nav = document.querySelector(".nav");
+
+  if (menuToggle && nav) {
+    menuToggle.addEventListener("click", function () {
+      nav.classList.toggle("active");
+      menuToggle.classList.toggle("active");
     });
   }
 
-  // Tombol pesan produk/layanan: tautan WhatsApp nyata dengan pesan otomatis
-  document.querySelectorAll(".wa-order").forEach(function (link) {
-    var card = link.closest(".card");
-    var nama = card.querySelector("h3").textContent.trim();
-    var harga = card.querySelector(".price").textContent.trim();
-    var pesan = "Halo Digital Agency! Saya tertarik memesan " + nama +
-      ". Harga: " + harga + ". Mohon informasi lebih lanjut.";
-    link.href = waUrl(pesan);
-    link.target = "_blank";
-    link.rel = "noopener noreferrer";
-    link.setAttribute("aria-label", link.textContent.trim() + ": " + nama);
+  // TOMBOL PESAN PRODUK / LAYANAN
+  document.querySelectorAll(".wa-order").forEach(function (button) {
+    button.addEventListener("click", function () {
+      var card = button.closest(".product-card, .service-card, .card");
+      if (!card) return;
+
+      var name = card.querySelector("h3");
+      var price = card.querySelector(".price");
+
+      var message =
+        "Halo Digital Agency!\n" +
+        "Saya tertarik memesan:\n" +
+        (name ? name.textContent.trim() : "Produk/Layanan") +
+        "\nHarga: " +
+        (price ? price.textContent.trim() : "Belum ditentukan");
+
+      button.href = waUrl(message);
+      button.target = "_blank";
+      button.rel = "noopener";
+    });
   });
 
-  // Tombol chat WhatsApp umum
-  document.querySelectorAll(".wa-chat").forEach(function (link) {
-    link.href = waUrl("Halo Digital Agency! Saya ingin bertanya tentang layanan Anda.");
+  // TOMBOL CHAT WHATSAPP
+  document.querySelectorAll(".wa-chat").forEach(function (button) {
+    button.href = waUrl("Halo Digital Agency! Saya ingin bertanya.");
+    button.target = "_blank";
+    button.rel = "noopener";
   });
 
-  // Formulir pesanan khusus -> WhatsApp
-  // (Web3Forms akan ditambahkan di tahap berikutnya.)
+  // FORM PESANAN
   var form = document.getElementById("orderForm");
   var status = document.getElementById("formStatus");
-  if (form)
-     {form.addEventListener("submit", async function (e) {
+
+  if (form) {
+    form.addEventListener("submit", async function (e) {
       e.preventDefault();
-      var fields = form.querySelectorAll("input, select, textarea");
-      var firstInvalid = null;
-      fields.forEach(function (f) {
-        var bad = !f.value.trim();
-        f.classList.toggle("invalid", bad);
-        if (bad && !firstInvalid) firstInvalid = f;
-      });
-      if (firstInvalid) {
-        status.className = "form-status error";
-        status.textContent = "Mohon lengkapi semua kolom yang wajib diisi.";
-        firstInvalid.focus();
+
+      if (!form.checkValidity()) {
+        form.reportValidity();
         return;
       }
-      
-var d = new FormData(form);
-var { error: dbError } = await supabaseClient
-  .from("orders")
-  .insert([{
-    nama: d.get("nama"),
-    telepon: d.get("telepon"),
-    layanan: d.get("layanan"),
-    deskripsi: d.get("deskripsi")
-  }]);
 
-if (dbError) {
-  status.className = "form-status error";
-  status.textContent = "Gagal menyimpan pesanan: " + dbError.message;
-  return;
-}
+      if (!supabaseClient) {
+        status.textContent = "Koneksi database belum tersedia. Periksa pemuatan Supabase.";
+        status.className = "form-status error";
+        return;
+      }
 
-fetch("https://api.web3forms.com/submit", {
-  method: "POST",
-  body: d
-})
-.then(function(response) {
-  return response.json();
-})
-.then(function(result) {
-  if (result.success) {
-    status.className = "form-status ok";
-    status.textContent = "Pesanan berhasil dikirim ke email! WhatsApp akan dibuka.";
-    if (waTab) {
-      waTab.location.href = waUrl(pesan);
-    }
-    form.reset();
-  } else {
-    if (waTab) waTab.close();
-    status.className = "form-status error";
-    status.textContent = "Email gagal dikirim. Silakan coba lagi.";
-  }
-})
-.catch(function() {
-  if (waTab) waTab.close();
-  status.className = "form-status error";
-  status.textContent = "Koneksi bermasalah. Silakan coba lagi.";
-});
+      var data = new FormData(form);
 
+      var nama = String(data.get("nama") || "").trim();
+      var telepon = String(data.get("telepon") || "").trim();
+      var layanan = String(data.get("layanan") || "").trim();
+      var deskripsi = String(data.get("deskripsi") || "").trim();
+
+      var pesan =
+        "Halo Digital Agency!\n\n" +
+        "Saya ingin memesan layanan.\n\n" +
+        "Nama: " + nama + "\n" +
+        "WhatsApp: " + telepon + "\n" +
+        "Layanan: " + layanan + "\n" +
+        "Detail Proyek: " + deskripsi;
+
+      var submitButton = form.querySelector('[type="submit"]');
+      var originalText = submitButton ? submitButton.textContent : "";
+
+      // Membuka tab WhatsApp saat pengguna mengirim form
+      var waTab = window.open("about:blank", "_blank");
+
+      if (submitButton) {
+        submitButton.disabled = true;
+        submitButton.textContent = "Mengirim pesanan...";
+      }
+
+      status.textContent = "Sedang menyimpan pesanan...";
+      status.className = "form-status";
+
+      try {
+        // SIMPAN KE SUPABASE
+        var result = await supabaseClient
+          .from("orders")
+          .insert([{
+            nama: nama,
+            telepon: telepon,
+            layanan: layanan,
+            deskripsi: deskripsi
+          }]);
+
+        if (result.error) {
+          throw new Error("Database: " + result.error.message);
+        }
+
+        // KIRIM EMAIL WEB3FORMS
+        var response = await fetch(
+          "https://api.web3forms.com/submit",
+          {
+            method: "POST",
+            body: data
+          }
+        );
+
+        var emailResult = await response.json();
+
+        // BUKA WHATSAPP
+        if (waTab && !waTab.closed) {
+          waTab.location.href = waUrl(pesan);
+        } else {
+          status.innerHTML =
+            "Pesanan tersimpan. " +
+            '<a href="' + waUrl(pesan) +
+            '" target="_blank" rel="noopener">Klik untuk membuka WhatsApp</a>';
+        }
+
+        if (emailResult.success) {
+          status.textContent =
+            "Pesanan berhasil disimpan dan dikirim ke email. WhatsApp akan dibuka.";
+          status.className = "form-status ok";
+        } else {
+          status.textContent =
+            "Pesanan berhasil disimpan ke database, tetapi email gagal dikirim.";
+          status.className = "form-status error";
+        }
+
+        form.reset();
+
+      } catch (error) {
+        if (waTab && !waTab.closed) {
+          waTab.close();
+        }
+
+        status.textContent =
+          "Gagal memproses pesanan: " + error.message;
+        status.className = "form-status error";
+
+      } finally {
+        if (submitButton) {
+          submitButton.disabled = false;
+          submitButton.textContent = originalText;
+        }
+      }
     });
   }
 
-  // Tahun footer otomatis
+  // TAHUN FOOTER
   var year = document.getElementById("year");
-  if (year) year.textContent = new Date().getFullYear();
+
+  if (year) {
+    year.textContent = new Date().getFullYear();
+  }
+
 })();
