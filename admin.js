@@ -49,7 +49,7 @@ async function loadOrders() {
     .order("created_at", { ascending: false });
 
   if (error) {
-    ordersList.textContent = "Gagal memuat pesanan.";
+    ordersList.textContent = "Gagal memuat pesanan: " + error.message;
     return;
   }
 
