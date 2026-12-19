@@ -27,7 +27,7 @@ loginForm.addEventListener("submit", async function (event) {
   });
 
   if (error) {
-    loginMessage.textContent = "Login gagal. Periksa email dan password.";
+    loginMessage.textContent = "Login gagal: " + error.message;
     return;
   }
 
