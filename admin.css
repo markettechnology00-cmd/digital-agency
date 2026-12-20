@@ -253,3 +253,58 @@ dd {
     font-size: 26px;
   }
 }
+
+/* Dashboard dan tampilan masuk */
+.admin { background: radial-gradient(ellipse 64% 58% at 48% 0,#102d68,transparent),#040916; }
+#loginSection {
+  position: relative;
+  background: linear-gradient(145deg,#112443e6,#080e20);
+  border-color: #5e8cee4d;
+}
+#loginSection .eyebrow { justify-content: center; }
+#loginSection .eyebrow::before { display: none; }
+#loginSection h1 { text-align: center; }
+#showPassword {
+  color: var(--blue);
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 550;
+  font-size: .875rem;
+  min-height: 44px;
+}
+#showPassword:hover { color: white; }
+#showPassword .icon { width: 17px; }
+.summary div {
+  background: linear-gradient(135deg,#162b51,#091225 85%);
+  transition: transform .24s, border-color .24s;
+}
+.summary strong { font-variant-numeric: tabular-nums; }
+.summary div:hover { transform: translateY(-3px); border-color: #629cff88; }
+#ordersList[aria-busy] {
+  height: 8px;
+  border-radius: 99px;
+  background: linear-gradient(90deg,#071229,#2c6ede,#071229);
+  background-size: 200% 100%;
+  animation: list-loading 1.7s linear infinite;
+}
+@keyframes list-loading { to { background-position: 200% 0; } }
+.list-head { display: none; }
+.row .icon { letter-spacing: .04em; font-size: 11px; }
+.row:hover, .row:focus-visible { background-color: #122851; }
+@media(min-width:901px) {
+  .list-head, .row {
+    display: grid;
+    grid-template-columns: 1fr 1fr .95fr 124px 25px;
+    gap: 20px;
+  }
+  .list-head { padding: 12px 10px; font-weight: 580; font-size: .9rem; color: #bfd3f5; }
+  .list-head span:last-child { text-align: center; }
+}
+@media(max-width:600px) {
+  .admin .search input { font-size: 1rem; }
+  .pagination .btn { font-size: .8125rem; padding-inline: 6px; }
+  .summary div { padding: 15px; font-size: .875rem; }
+  .row { grid-template-columns: minmax(0,1fr) auto; }
+  .orders-panel { padding: 16px; }
+}

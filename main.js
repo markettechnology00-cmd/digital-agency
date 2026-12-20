@@ -8,6 +8,9 @@
   const catalog = new Map(
     all(".card").map((card) => [$("h3", card).textContent.trim(), $(".price", card).textContent.trim()]),
   );
+  const cardImages = new Map(
+    all(".card").map((card) => [$("h3", card).textContent.trim(), $(".preview img", card).src]),
+  );
   const form = $("#orderForm");
   const status = $("#formStatus");
   const select = $("#layanan");
@@ -50,24 +53,70 @@
     if (!$(".site-header").contains(e.relatedTarget)) menu(false);
   });
   const links = all("a", nav);
+  links.splice(links.length - 1, 0, $(".top-cta"));
+  const anchors = links.map((link) => $(link.hash));
+  const quick = $(".quick");
+  const header = $(".site-header");
+  const strip = $(".strip");
+  const back = $(".back");
+  const hero = $("#home");
+  const motionButton = $(".motion");
+  const root = document.documentElement;
+  // Hindari menutupi tombol dan kolom interaktif di tepi layar kecil.
+  const edgeControls = all(".card-actions, .filters, .faq summary, .search, .projects .link, footer nav");
+  function nearControls() {
+    if (innerWidth > 1240) return false;
+    return edgeControls.some((el) => {
+      const rect = el.getBoundingClientRect();
+      return rect.right > root.clientWidth - 74 && rect.top < innerHeight && rect.bottom > innerHeight - 145;
+    });
+  }
   let queued = false;
+  let paused = false;
+  let activeIndex = -1;
+  function toggleMotion() {
+    const label = paused ? "Lanjutkan animasi" : "Jeda animasi";
+    motionButton.hidden = reduceMotion.matches;
+    motionButton.setAttribute("aria-label", label);
+    motionButton.title = label;
+    root.classList.toggle("paused", paused);
+  }
+  motionButton.addEventListener("click", () => {
+    paused = !paused;
+    toggleMotion();
+  });
+  reduceMotion.addEventListener?.("change", toggleMotion);
+  toggleMotion();
   function track() {
     queued = false;
-    const active =
-      innerHeight + scrollY >= document.documentElement.scrollHeight - 2
-        ? links[links.length - 1]
-        : links.filter((a) => $(a.hash).getBoundingClientRect().top <= 160).pop();
-    for (const link of links) {
-      if (active === link) link.setAttribute("aria-current", "location");
-      else link.removeAttribute("aria-current");
+    const bottom = innerHeight + scrollY >= root.scrollHeight - 2;
+    let active = bottom ? links.length - 1 : 0;
+    if (!bottom) {
+      for (let i = 1; i < anchors.length; i++) {
+        if (anchors[i].getBoundingClientRect().top > 158) break;
+        active = i;
+      }
     }
-    $(".back").hidden = scrollY < 550;
     const box = form.getBoundingClientRect();
-    const strip = $(".strip").getBoundingClientRect();
-    const onForm = box.top < innerHeight && box.bottom > innerHeight - 120;
-    const onStrip = strip.top < innerHeight && strip.bottom > innerHeight - 120;
-    $(".quick").classList.toggle("over-form", onForm || (onStrip && innerWidth > 760));
+    const edge = strip.getBoundingClientRect();
+    const onForm = box.top < innerHeight && box.bottom > innerHeight - 150;
+    const nearContact = anchors[anchors.length - 1].getBoundingClientRect().top < innerHeight;
+    const onHero = edge.top > 0;
+    const covered = onForm || (nearContact && !bottom) || (!onHero && nearControls());
+    if (activeIndex !== active) {
+      activeIndex = active;
+      links.forEach((a, i) => {
+        if (i === activeIndex) a.setAttribute("aria-current", "location");
+        else a.removeAttribute("aria-current");
+      });
+    }
+    header.classList.toggle("scrolled", scrollY > 28);
+    hero.classList.toggle("rest", !onHero || document.hidden);
+    if (quick.hidden !== (edge.bottom > 140)) quick.hidden = edge.bottom > 140;
+    if (back.hidden !== (scrollY < 550)) back.hidden = scrollY < 550;
+    quick.classList.toggle("over-form", covered && !quick.contains(document.activeElement));
   }
+  document.addEventListener("visibilitychange", track);
   window.addEventListener(
     "scroll",
     () => {
@@ -82,6 +131,9 @@
     if (innerWidth > 950) menu(false);
     track();
   });
+  if ("ResizeObserver" in window) {
+    new ResizeObserver(track).observe($("#main"));
+  }
   window.addEventListener("pageshow", track);
   track();
   $("#year").textContent = new Date().getFullYear();
@@ -118,6 +170,7 @@
       const copy = all("h3, p, ul", card)
         .map((el) => el.textContent)
         .join(" ")
+        .replace(/\s+/g, " ")
         .toLowerCase();
       card.hidden = !copy.includes(term);
     }
@@ -144,6 +197,7 @@
       $(".extra", body).hidden = false;
       $("h3", body).id = "productTitle";
       $(".dialog-content").replaceChildren($(".preview", card).cloneNode(true), body);
+      $(".dialog-content img").loading = "eager";
       dialog.showModal();
       dialog.scrollTop = 0;
     });
@@ -152,20 +206,25 @@
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
-  if ("IntersectionObserver" in window && !reduceMotion.matches) {
+  if ("IntersectionObserver" in window) {
     const observer = new IntersectionObserver(
       (entries) => {
         for (const { target, isIntersecting } of entries) {
           if (!isIntersecting) continue;
           observer.unobserve(target);
+          if (reduceMotion.matches || paused) continue;
           if (!target.dataset.count) {
             target.classList.add("arrive");
             continue;
           }
           const start = performance.now();
+          let previous = -1;
           function count(now) {
-            const progress = Math.min(1, Math.max(0, (now - start) / 750));
-            target.textContent = Math.round(Number(target.dataset.count) * progress);
+            const progress = reduceMotion.matches || paused
+              ? 1 : Math.min(1, Math.max(0, (now - start) / 900));
+            const value = Math.round(Number(target.dataset.count) * progress);
+            if (value !== previous) target.textContent = String(value);
+            previous = value;
             if (progress < 1) requestAnimationFrame(count);
           }
           requestAnimationFrame(count);
@@ -173,16 +232,34 @@
       },
       { rootMargin: "0px 0px -25px" },
     );
-    all(".title,.reasons,.steps,.photo,[data-count]").forEach((el) => observer.observe(el));
+    // Konten tetap terlihat di peramban yang tidak mendukung animasi.
+    const entries = [
+      ".strip", "#about > *", ".title", ".card", "#why h2", ".reasons article",
+      "#process h2", ".steps li", ".projects article", ".proof > *",
+      "[data-count]", "#faq .split > *", ".order > *", "#contact", "footer"
+    ];
+    all(entries.join(",")).forEach((el) => observer.observe(el));
   }
 
   // Formulir. Data tetap ada setelah pengiriman sampai pengunjung memulai pesanan baru.
   let busy = false;
   let recorded = false;
   let draft = "";
+  function countText() {
+    const field = $("#deskripsi");
+    $("#remaining").textContent = field.value.length + " / " + field.maxLength;
+  }
   function price() {
     $("#orderPrice").hidden = !select.value;
     $("#orderPrice").textContent = select.value ? chosenPrice() : "";
+    const image = cardImages.get(select.value);
+    $(".selection").hidden = !image;
+    if (image) {
+      $(".selection img").src = image;
+      $("#pickedName").textContent = select.value;
+      $("#pickedPrice").textContent = chosenPrice();
+    }
+    countText();
     requestAnimationFrame(track);
   }
   function report(message = "", type = "") {
@@ -215,6 +292,7 @@
     if (!order) return;
     if (dialog.open) dialog.close();
     if (busy) {
+      event.preventDefault();
       notify("Tunggu hingga pengiriman selesai.");
       return;
     }
@@ -222,7 +300,9 @@
     else clearReceipt();
     select.value = $("h3", order.closest(".body")).textContent.trim();
     select.dispatchEvent(new Event("input", { bubbles: true }));
-    price();
+  });
+  $(".top-cta").addEventListener("click", () => {
+    if (recorded) resetOrder();
   });
   const messages = {
     nama: (value) =>
@@ -241,9 +321,10 @@
   form.addEventListener("input", (event) => {
     if (!next.hidden && !recorded) clearReceipt();
     if (event.target === select) price();
+    if (event.target.id === "deskripsi") countText();
     if (event.target.hasAttribute("aria-invalid")) validate(event.target);
   });
-  select.addEventListener("change", price);
+  window.addEventListener("pageshow", price);
   price();
 
   function whatsappText(order) {
@@ -344,6 +425,7 @@
       db === "ok" && mail === "ok" ? "ok" : recorded ? "warning" : "error",
     );
     chat($("#sendWA"), draft);
+    requestAnimationFrame(track);
     next.hidden = false;
     $("#newOrder").hidden = !recorded;
     status.focus({ preventScroll: true });

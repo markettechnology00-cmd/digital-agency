@@ -12,27 +12,28 @@
     />
     <title>Dashboard Admin | Digital Agency</title>
     <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
+    <link rel="preload" as="font" type="font/woff2" href="./assets/inter.woff2" crossorigin />
     <link rel="stylesheet" href="./style.css" />
     <link rel="stylesheet" href="./admin.css" />
     <script defer src="./vendor/supabase-2.120.1.js"></script>
     <script defer src="./config.js"></script>
     <script defer src="./admin.js"></script>
   </head>
-  <body>
+  <body class="admin">
+    <div class="load-line" aria-hidden="true"></div>
     <header>
       <div class="wrap bar">
         <a class="logo" href="./index.html"
           ><img src="./assets/mark.svg" width="44" height="38" alt="" />Digital Agency</a
         >
         <a id="goHome" href="./index.html" class="link"
-          >Ke website <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg
-        ></a>
+          >Ke website </a>
         <button id="logoutButton" class="btn outline" hidden>Keluar</button>
       </div>
     </header>
     <main class="wrap">
       <section id="loginSection" class="form-card">
-        <div class="login-art"><img src="./assets/orbit.webp" alt="" width="128" height="128" /></div>
+        <div class="login-art"><img src="./assets/login.webp" alt="" width="128" height="128" /></div>
         <p class="eyebrow">Area admin</p>
         <h1>Masuk ke dashboard</h1>
         <form id="loginForm" method="post">
@@ -45,7 +46,9 @@
             autocomplete="username"
             maxlength="254"
           />
-          <label for="password">Kata sandi</label>
+          <div class="label-line"><label for="password">Kata sandi</label>
+            <button type="button" id="showPassword" aria-controls="password" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#eye" /></svg> <span>Tampilkan</span></button>
+          </div>
           <input
             type="password"
             id="password"
@@ -54,7 +57,7 @@
             autocomplete="current-password"
           />
           <button class="btn primary full" type="submit" disabled>
-            Masuk <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow" /></svg>
+            Masuk <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#lock" /></svg>
           </button>
           <p id="loginMessage" role="status">Memeriksa sesi...</p>
           <noscript>Aktifkan JavaScript untuk mengakses dashboard.</noscript>
@@ -80,8 +83,7 @@
           <h2>Daftar pesanan</h2>
           <div class="controls">
             <label class="search"
-              ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#search" /></svg
-              ><input
+              ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#search" /></svg><input
                 id="search"
                 type="search"
                 placeholder="Cari nama, nomor, atau layanan"
@@ -97,6 +99,7 @@
             </select>
           </div>
           <p id="feedback" role="status"></p>
+          <div class="list-head" hidden><span>Pelanggan</span><span>Produk atau layanan</span><span>Waktu pemesanan</span><span>Status</span></div>
           <div id="ordersList"></div>
           <div class="pagination" hidden>
             <button class="btn outline" id="prev">Sebelumnya</button>
