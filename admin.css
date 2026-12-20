@@ -1,106 +1,255 @@
-
-* {
-	box-sizing: border-box;
-	margin: 0;
-	padding: 0;
-}
-
 body {
-	font-family: Arial, sans-serif;
-	background: #080f20;
-	color: #f4f7ff;
-	min-height: 100vh;
-	padding: 30px;
+  min-height: 100vh;
+  background: radial-gradient(ellipse 75% 70% at 45% 0, #0b2257, transparent), var(--bg);
 }
-
-#loginSection {
-	width: 100%;
-	max-width: 420px;
-	margin: 100px auto;
-	padding: 35px;
-	background: #111d35;
-	border: 1px solid #263b60;
-	border-radius: 18px;
-}
-
-h1 {
-	color: #62a8ff;
-	margin-bottom: 20px;
-}
-
-h2 {
-	margin-bottom: 20px;
-}
-
-input {
-	width: 100%;
-	padding: 14px;
-	margin-bottom: 15px;
-	border: 1px solid #344765;
-	border-radius: 9px;
-	background: #091326;
-	color: white;
-}
-
-button {
-	padding: 13px 20px;
-	border: none;
-	border-radius: 9px;
-	background: #2878ed;
-	color: white;
-	font-weight: bold;
-	cursor: pointer;
-}
-
-button:hover {
-	background: #4794ff;
-}
-
-#loginForm button {
-	width: 100%;
-}
-
-#dashboardSection {
-	max-width: 1100px;
-	margin: auto;
-}
-
 header {
-	display: flex;
-	justify-content: space-between;
-	align-items: center;
-	gap: 15px;
-	margin-bottom: 35px;
+  background: #070d1dc2;
+  border-bottom: 1px solid var(--line);
 }
-
-section {
-	background: #111d35;
-	border: 1px solid #263b60;
-	border-radius: 15px;
-	padding: 25px;
-	margin-bottom: 20px;
+header .link {
+  margin: 0;
 }
-
-#totalOrders {
-	color: #62a8ff;
-	font-size: 28px;
+main {
+  padding: clamp(32px, 6vh, 85px) 0 70px;
 }
-
-#ordersList {
-	overflow-x: auto;
-	line-height: 1.8;
+h1 {
+  font-size: clamp(31px, 4vw, 48px);
 }
-
-[hidden] {
-	display: none !important;
+h2 {
+  font-size: 25px;
+  letter-spacing: -0.03em;
 }
-
+.btn {
+  min-height: 44px;
+  padding: 12px 18px;
+}
+#loginSection {
+  max-width: 455px;
+  margin: auto;
+  box-shadow: 0 26px 80px #02061470;
+}
+#loginSection h1 {
+  font-size: 31px;
+}
+#loginForm {
+  margin-top: 26px;
+}
+.login-art {
+  margin: 0 auto 12px;
+  width: 128px;
+  mix-blend-mode: screen;
+}
+#loginSection .login-art {
+  mask-image:
+    linear-gradient(transparent, #000 5%, #000 88%, transparent),
+    linear-gradient(to right, transparent, #000 6%, #000 88%, transparent);
+  mask-composite: intersect;
+}
+#loginSection label {
+  margin: 18px 0 6px;
+}
+#loginForm .btn,
+#manage .btn {
+  margin-top: 24px;
+  min-height: 50px;
+}
+#loginMessage,
+#feedback,
+#updateMessage {
+  font-size: 14px;
+}
+#loginMessage:not(:empty),
+#updateMessage:not(:empty) {
+  margin-top: 14px;
+}
+.summary {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 26px;
+}
+.summary div,
+.orders-panel {
+  background: #0b1428e6;
+  border-radius: 18px;
+  border: 1px solid var(--line);
+  padding: clamp(16px, 2.3vw, 32px);
+}
+.summary div {
+  color: #c5d4ed;
+  font-size: 15px;
+}
+.summary strong {
+  display: block;
+  font-size: 37px;
+  letter-spacing: -0.05em;
+  line-height: 1.1;
+  margin-top: 12px;
+  color: #fff;
+}
+#numNew,
+.pill.new {
+  color: #85c1ff;
+}
+#numActive,
+.pill.active {
+  color: #ffd38c;
+}
+#numDone,
+.pill.done {
+  color: #65eec2;
+}
+.controls,
+.pagination {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 22px 0;
+}
+.controls select {
+  width: 205px;
+}
+.search {
+  width: 100%;
+  max-width: 410px;
+}
+#feedback {
+  margin-bottom: 15px;
+  overflow-wrap: anywhere;
+}
+.row {
+  display: grid;
+  align-items: center;
+  grid-template-columns: 1fr 1fr 0.9fr auto 25px;
+  gap: 20px;
+  text-align: left;
+  width: 100%;
+  padding: 18px 10px;
+  border-top: 1px solid var(--line);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+.row:hover {
+  background: #112247;
+}
+.row small {
+  color: var(--muted);
+  display: block;
+  font-size: 13px;
+}
+.row .icon {
+  color: var(--blue);
+}
+.pill {
+  background: #172947;
+  padding: 5px 12px;
+  border-radius: 30px;
+  text-align: center;
+  font-size: 13px;
+  min-width: 94px;
+  max-width: 170px;
+}
+.pagination {
+  margin-bottom: 0;
+  font-size: 14px;
+}
+#orderDialog {
+  width: min(92%, 520px);
+  padding: 30px;
+  overflow-wrap: anywhere;
+}
+#dialogTitle {
+  margin: 23px 0;
+}
+dl {
+  margin: 0;
+}
+dt {
+  color: var(--muted);
+  font-size: 13px;
+  margin-top: 14px;
+}
+dd {
+  margin: 0;
+  white-space: pre-wrap;
+  font-size: 15px;
+}
+#customerChat {
+  margin-top: 8px;
+}
+#manage {
+  border-top: 1px solid var(--line);
+  padding-top: 20px;
+  margin-top: 18px;
+}
+#newStatus {
+  margin-top: 6px;
+}
+@media (max-width: 900px) {
+  .row {
+    grid-template-columns: 1fr auto;
+    gap: 8px;
+    padding: 18px 0;
+  }
+  .row .icon {
+    display: none;
+  }
+  .row > :nth-child(3) {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .row > :nth-child(2) {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  .row > :nth-child(4) {
+    grid-row: 1;
+    grid-column: 2;
+    justify-self: end;
+  }
+  .row > :nth-child(3) {
+    grid-column: 1/-1;
+  }
+  .summary {
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+}
 @media (max-width: 600px) {
-	body {
-		padding: 15px;
-	}
-
-	header {
-		align-items: flex-start;
-	}
+  .summary strong {
+    font-size: 30px;
+  }
+  .controls {
+    flex-direction: column;
+  }
+  .controls select,
+  .search {
+    width: 100%;
+    max-width: none;
+  }
+  #orderDialog {
+    padding: 22px;
+  }
+  .pagination .btn {
+    font-size: 12px;
+    padding: 10px 8px;
+  }
+  .pagination {
+    gap: 4px;
+  }
+  .row .pill {
+    min-width: 72px;
+    max-width: 112px;
+    padding-inline: 8px;
+  }
+  .search input {
+    font-size: 14px;
+  }
+  header .link {
+    font-size: 13px;
+  }
+  #loginSection h1 {
+    font-size: 26px;
+  }
 }

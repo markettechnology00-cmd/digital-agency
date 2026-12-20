@@ -1,56 +1,137 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="id">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Dashboard | Digital Agency</title>
-  <meta name="robots" content="noindex, nofollow">
-  <link rel="stylesheet" href="admin.css">
-</head>
-<body>
-
-  <div id="loginSection">
-    <h1>Digital Agency</h1>
-    <h2>Admin Login</h2>
-
-    <form id="loginForm">
-      <input
-        type="email"
-        id="email"
-        placeholder="Email admin"
-        required
-      >
-
-      <input
-        type="password"
-        id="password"
-        placeholder="Password"
-        required
-      >
-
-      <button type="submit">Login</button>
-      <p id="loginMessage"></p>
-    </form>
-  </div>
-
-  <main id="dashboardSection" hidden>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#050916" />
+    <meta name="robots" content="noindex, nofollow, noarchive" />
+    <meta name="referrer" content="no-referrer" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; connect-src 'self' https://gesuufdoldlezdgythwr.supabase.co; object-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <title>Dashboard Admin | Digital Agency</title>
+    <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="stylesheet" href="./admin.css" />
+    <script defer src="./vendor/supabase-2.120.1.js"></script>
+    <script defer src="./config.js"></script>
+    <script defer src="./admin.js"></script>
+  </head>
+  <body>
     <header>
-      <h1>Dashboard Admin</h1>
-      <button id="logoutButton">Logout</button>
+      <div class="wrap bar">
+        <a class="logo" href="./index.html"
+          ><img src="./assets/mark.svg" width="44" height="38" alt="" />Digital Agency</a
+        >
+        <a id="goHome" href="./index.html" class="link"
+          >Ke website <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg
+        ></a>
+        <button id="logoutButton" class="btn outline" hidden>Keluar</button>
+      </div>
     </header>
-
-    <section>
-      <h2>Ringkasan Pesanan</h2>
-      <p>Total pesanan: <strong id="totalOrders">0</strong></p>
-    </section>
-
-    <section>
-      <h2>Daftar Pesanan</h2>
-      <div id="ordersList">Memuat pesanan...</div>
-    </section>
-  </main>
-
-  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="admin.js"></script>
-</body>
+    <main class="wrap">
+      <section id="loginSection" class="form-card">
+        <div class="login-art"><img src="./assets/orbit.webp" alt="" width="128" height="128" /></div>
+        <p class="eyebrow">Area admin</p>
+        <h1>Masuk ke dashboard</h1>
+        <form id="loginForm" method="post">
+          <label for="email">Email admin</label>
+          <input
+            type="email"
+            id="email"
+            placeholder="Email admin"
+            required
+            autocomplete="username"
+            maxlength="254"
+          />
+          <label for="password">Kata sandi</label>
+          <input
+            type="password"
+            id="password"
+            placeholder="Masukkan kata sandi"
+            required
+            autocomplete="current-password"
+          />
+          <button class="btn primary full" type="submit" disabled>
+            Masuk <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow" /></svg>
+          </button>
+          <p id="loginMessage" role="status">Memeriksa sesi...</p>
+          <noscript>Aktifkan JavaScript untuk mengakses dashboard.</noscript>
+        </form>
+      </section>
+      <section id="dashboardSection" hidden>
+        <div class="title">
+          <div>
+            <p class="eyebrow">Dashboard admin</p>
+            <h1>Ringkasan pesanan</h1>
+          </div>
+          <button class="btn outline" id="reload">
+            <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#refresh" /></svg> Muat ulang
+          </button>
+        </div>
+        <div class="summary">
+          <div>Total pesanan<strong id="totalOrders">—</strong></div>
+          <div>Baru<strong id="numNew">—</strong></div>
+          <div>Diproses<strong id="numActive">—</strong></div>
+          <div>Selesai<strong id="numDone">—</strong></div>
+        </div>
+        <div class="orders-panel">
+          <h2>Daftar pesanan</h2>
+          <div class="controls">
+            <label class="search"
+              ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#search" /></svg
+              ><input
+                id="search"
+                type="search"
+                placeholder="Cari nama, nomor, atau layanan"
+                aria-label="Cari pesanan"
+            /></label>
+            <select aria-label="Filter status" id="filter">
+              <option value="">Semua status</option>
+              <option>Baru</option>
+              <option>Diproses</option>
+              <option>Selesai</option>
+              <option>Dibatalkan</option>
+              <option>Lainnya</option>
+            </select>
+          </div>
+          <p id="feedback" role="status"></p>
+          <div id="ordersList"></div>
+          <div class="pagination" hidden>
+            <button class="btn outline" id="prev">Sebelumnya</button>
+            <p id="page"></p>
+            <button class="btn outline" id="next">Berikutnya</button>
+          </div>
+        </div>
+      </section>
+    </main>
+    <dialog id="orderDialog" aria-labelledby="dialogTitle">
+      <button class="round close" aria-label="Tutup detail">
+        <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#close" /></svg>
+      </button>
+      <p class="eyebrow">Detail pesanan</p>
+      <h2 id="dialogTitle"></h2>
+      <dl>
+        <dt>Waktu pemesanan</dt>
+        <dd id="time"></dd>
+        <dt>Nomor WhatsApp</dt>
+        <dd id="phone"></dd>
+        <dt>Produk atau layanan</dt>
+        <dd id="type"></dd>
+        <dt>Detail kebutuhan</dt>
+        <dd id="description"></dd>
+      </dl>
+      <a id="customerChat" class="link" rel="noopener noreferrer" target="_blank"
+        ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#wa" /></svg> Hubungi pelanggan</a
+      >
+      <form id="manage">
+        <label for="newStatus">Status pesanan</label>
+        <select id="newStatus"></select>
+        <button class="btn primary full" type="submit">Simpan perubahan</button>
+        <p role="status" id="updateMessage"></p>
+      </form>
+    </dialog>
+    <div class="toast" role="status"></div>
+  </body>
 </html>
