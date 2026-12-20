@@ -5,7 +5,13 @@
   const $ = (id) => document.getElementById(id);
   const config = window.Agency;
   const form = $("loginForm");
-  const loginButton = form.querySelector("button");
+  const loginButton = form.querySelector('button[type="submit"]');
+  function revealPassword(show) {
+    $("password").type = show ? "text" : "password";
+    $("showPassword").setAttribute("aria-pressed", String(show));
+    $("showPassword").querySelector("span").textContent = show ? "Sembunyikan" : "Tampilkan";
+  }
+  $("showPassword").addEventListener("click", () => revealPassword($("password").type === "password"));
   const dialog = $("orderDialog");
   const saveButton = $("manage").querySelector("button");
   const logout = $("logoutButton");
@@ -33,6 +39,7 @@
     orders = [];
     current = null;
     dialog.close();
+    document.querySelector(".list-head").hidden = true;
     $("ordersList").replaceChildren();
     $("customerChat").removeAttribute("href");
     for (const id of ["dialogTitle", "time", "phone", "type", "description", "feedback", "updateMessage"])
@@ -49,6 +56,7 @@
     $("dashboardSection").hidden = logout.hidden = true;
     $("loginSection").hidden = $("goHome").hidden = false;
     $("search").value = $("filter").value = $("password").value = "";
+    revealPassword(false);
     page = 1;
     form.removeAttribute("aria-busy");
     loginButton.disabled = false;
@@ -86,15 +94,18 @@
     });
     const term = $("search").value.toLowerCase().trim();
     const filter = $("filter").value;
+    const normalizedPhone = config.phone(term);
     const list = orders.filter(
       (o) =>
         (!filter || normalize(o.status) === filter) &&
-        [o.nama, o.layanan, o.telepon].some((v) =>
+        ((normalizedPhone && config.phone(String(o.telepon || "")) === normalizedPhone) ||
+         [o.nama, o.layanan, o.telepon].some((v) =>
           String(v || "")
             .toLowerCase()
             .includes(term),
-        ),
+        )),
     );
+    document.querySelector(".list-head").hidden = !list.length;
     const pages = Math.max(1, Math.ceil(list.length / pageSize));
     page = Math.min(pages, Math.max(1, page));
     const start = (page - 1) * pageSize;
@@ -108,14 +119,14 @@
       const status = normalize(item.status);
       const style = ["new", "active", "done", "cancel"][statuses.indexOf(status)] || "";
       const badge = element("span", status === "Lainnya" ? item.status : status, "pill " + style);
-      const arrow = element("span", "↗", "icon");
-      arrow.setAttribute("aria-hidden", "true");
+      const detailMark = element("span", "•••", "icon");
+      detailMark.setAttribute("aria-hidden", "true");
       row.append(
         name,
         element("span", item.layanan),
         element("span", timestamp(item.created_at)),
         badge,
-        arrow,
+        detailMark,
       );
       row.addEventListener("click", () => detail(item));
       $("ordersList").append(row);
@@ -138,6 +149,7 @@
     const token = ++version;
     clearData();
     $("reload").disabled = $("filter").disabled = $("search").disabled = true;
+    $("ordersList").setAttribute("aria-busy", "true");
     tell("feedback", "Memuat pesanan...");
     try {
       const buffer = [];
@@ -168,7 +180,10 @@
           true,
         );
     } finally {
-      if (token === version) $("reload").disabled = false;
+      if (token === version) {
+        $("reload").disabled = false;
+        $("ordersList").removeAttribute("aria-busy");
+      }
     }
   }
   function detail(item) {
@@ -277,6 +292,7 @@
     event.preventDefault();
     if (!client || loginButton.disabled) return;
     loginButton.disabled = true;
+    revealPassword(false);
     form.setAttribute("aria-busy", "true");
     tell("loginMessage", "Memverifikasi akun...");
     try {

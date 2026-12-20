@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#040817" />
+    <meta name="theme-color" content="#030715" />
     <meta name="referrer" content="no-referrer" />
     <meta
       http-equiv="Content-Security-Policy"
@@ -22,15 +22,16 @@
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Digital Agency" />
     <meta property="og:locale" content="id_ID" />
-    <meta property="og:image" content="./assets/orbit.webp" />
-    <meta property="og:image:alt" content="Simpul kaca biru Digital Agency" />
+    <meta property="og:image" content="./assets/orbit-1536.webp" />
+    <meta property="og:image:alt" content="Astronaut di atas cakrawala Bumi, Digital Agency" />
     <link rel="icon" href="./assets/mark.svg" type="image/svg+xml" />
     <link rel="preload" as="font" type="font/woff2" href="./assets/inter.woff2" crossorigin />
     <link rel="stylesheet" href="./style.css" />
     <script defer src="./config.js"></script>
     <script defer src="./main.js"></script>
   </head>
-  <body>
+  <body class="store">
+    <div class="load-line" aria-hidden="true"></div>
     <a class="skip-link" href="#main">Lewati ke konten utama</a>
     <header class="site-header">
       <div class="wrap bar">
@@ -48,8 +49,7 @@
         </nav>
         <a class="btn primary top-cta" href="#custom-order"
           ><span>Mulai Proyek</span><span>Pesan</span>
-          <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg
-        ></a>
+          <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#rocket" /></svg></a>
         <button
           class="nav-toggle round mobile"
           type="button"
@@ -57,47 +57,39 @@
           aria-controls="site-nav"
           aria-label="Buka menu"
         >
-          <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#menu" /></svg
-          ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#close" /></svg>
+          <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#menu" /></svg><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#close" /></svg>
         </button>
       </div>
     </header>
     <main id="main">
       <section class="hero" id="home">
+        <div class="art" aria-hidden="true">
+          <img class="planet" alt="" width="1200" height="800" src="./assets/sky-1200.webp"
+            srcset="./assets/sky-768.webp 768w, ./assets/sky-1200.webp 1200w"
+            sizes="(max-width: 760px) 98vw, 68vw" />
+          <div class="pilot">
+            <img fetchpriority="high" src="./assets/orbit-1152.webp" alt="" width="1536" height="1024"
+              srcset="./assets/orbit-768.webp 768w, ./assets/orbit-1152.webp 1152w, ./assets/orbit-1536.webp 1536w"
+              sizes="(max-width: 760px) 96vw, (max-width: 1150px) 900px, (max-width: 1800px) 76vw, 1450px" />
+          </div>
+          <i class="rock r1"></i><i class="rock r2"></i><i class="rock r3"></i>
+        </div>
+        <div class="stars" aria-hidden="true"><i></i><i></i></div>
         <div class="wrap hero-inner">
           <div class="intro">
-            <p class="badge">
-              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#sparkles" /></svg> Agensi
-              Digital Kreatif
-            </p>
-            <h1>Solusi Digital<br />untuk Bisnis<br /><span>Masa Depan.</span></h1>
-            <p class="lead">
-              Kami membantu bisnis Anda tumbuh melalui website modern, chatbot AI, otomasi, dan desain brand
-              yang berkarakter.
-            </p>
+            <p class="badge"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#sparkles" /></svg> Agensi Digital Kreatif</p>
+            <h1>Solusi Digital<br /><span>Tanpa Batas.</span></h1>
+            <p class="lead">Kami membantu bisnis Anda tumbuh lewat website, chatbot&nbsp;AI, otomasi, dan desain identitas merek.</p>
             <div class="actions">
-              <a href="#services" class="btn primary"
-                >Jelajahi Layanan
-                <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow" /></svg
-              ></a>
-              <a href="#portfolio" class="btn outline"
-                ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#grid" /></svg> Lihat
-                Portofolio</a
-              >
+              <a href="#services" class="btn primary"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#grid" /></svg> Lihat Layanan</a>
+              <a href="https://wa.me/628578847367" class="btn outline wa-chat"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#wa" /></svg> Konsultasi WhatsApp</a>
             </div>
           </div>
-          <div class="art" aria-hidden="true">
-            <div class="halo"></div>
-            <div class="ring ring-a"><i></i></div>
-            <div class="ring ring-b"><i></i></div>
-            <img fetchpriority="high" src="./assets/orbit.webp" alt="" width="1254" height="1254" />
-            <span class="float code"
-              ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#code" /></svg></span
-            ><span class="float ai"
-              ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#sparkles" /></svg></span
-            ><span class="float layer"
-              ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#layers" /></svg
-            ></span>
+          <div class="scene-controls">
+            <a class="scroll-cue" href="#about"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#mouse" /></svg> Gulir ke bawah</a>
+            <button type="button" class="round motion" hidden aria-label="Jeda animasi" title="Jeda animasi">
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#pause" /></svg><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#play" /></svg>
+            </button>
           </div>
         </div>
       </section>
@@ -122,45 +114,39 @@
       </nav>
       <section class="wrap section split" id="about">
         <div class="photo">
-          <div class="preview q4" role="img" aria-label="Ilustrasi ruang kerja desain digital"></div>
+          <div class="preview studio-image"><img loading="lazy" decoding="async" src="./assets/studio-4.webp" width="764" height="508" alt="" /></div>
         </div>
         <div>
           <p class="eyebrow">Tentang kami</p>
           <h2>Ide Anda, <span>keahlian kami.</span></h2>
           <p>
-            Digital Agency mempertemukan desain, teknologi, dan kebutuhan bisnis Anda. Kami bekerja bersama
-            pemilik UMKM, kreator, dan tim startup untuk membangun identitas yang mudah dikenali dan
-            pengalaman online yang memudahkan pelanggan.
+            Kami bekerja dengan pemilik UMKM, kreator, dan tim startup. Bersama Anda, kami merancang
+            cara pelanggan menemukan bisnis Anda, mengenal produknya, dan melakukan pemesanan.
           </p>
           <p>
-            Mulai dari situs pertama hingga otomasi pesanan, Anda bisa memilih produk siap pakai atau meminta
-            solusi khusus.
+            Pilih template untuk memulai sendiri, atau percayakan situs, identitas merek, dan otomasi
+            bisnis Anda kepada tim Digital Agency.
           </p>
+          <a class="link" href="#portfolio"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#grid" /></svg> Lihat portofolio</a>
           <a href="#process" class="link"
-            >Kenali cara kerja kami
-            <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow" /></svg
-          ></a>
+            >Cara kerja kami</a>
         </div>
       </section>
       <section class="section tint" id="services">
         <div class="wrap">
           <div class="title">
             <div>
-              <p class="eyebrow">Layanan</p>
-              <h2>Keahlian <span>kami.</span></h2>
+              <p class="eyebrow">Keahlian</p>
+              <h2>Layanan <span>kami.</span></h2>
             </div>
-            <p>Diskusikan ruang lingkup dan biaya dengan tim kami sebelum memulai proyek.</p>
+            <p>Pilih layanan dan konsultasikan kebutuhan Anda sebelum menyepakati biaya proyek.</p>
           </div>
           <div class="grid services">
             <article id="web" class="card">
-              <div class="service-art art-1" aria-hidden="true">
-                <span
-                  ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#code" /></svg
-                ></span>
-              </div>
+              <div class="preview service-image"><img loading="lazy" decoding="async" src="./assets/service-1.webp" width="630" height="420" alt="" /></div>
               <div class="body">
                 <h3>Website Development</h3>
-                <p>Pembuatan website profesional, modern, dan responsif.</p>
+                <p>Perkenalkan usaha Anda dan mudahkan pelanggan menghubungi tim lewat website.</p>
                 <ul>
                   <li>
                     <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#check" /></svg> Desain
@@ -172,24 +158,19 @@
                   </li>
                 </ul>
 
-                <div class="price">Mulai Rp500.000</div>
+                <div class="price"><span>Mulai</span> Rp500.000</div>
                 <div class="card-actions">
-                  <a class="consult" href="https://wa.me/628578847367">Konsultasi</a
+                  <a class="consult" href="https://wa.me/628578847367"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#wa" /></svg> Konsultasi</a
                   ><a href="#custom-order" class="btn primary wa-order"
-                    >Pesan <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg
-                  ></a>
+                    ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#bag" /></svg> Pesan</a>
                 </div>
               </div>
             </article>
             <article id="chatbot" class="card">
-              <div class="service-art art-2" aria-hidden="true">
-                <span
-                  ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#bot" /></svg
-                ></span>
-              </div>
+              <div class="preview service-image"><img loading="lazy" decoding="async" src="./assets/service-2.webp" width="630" height="420" alt="" /></div>
               <div class="body">
                 <h3>AI Chatbot Development</h3>
-                <p>Chatbot AI untuk membantu pelayanan pelanggan bisnis.</p>
+                <p>Bantu pelanggan menemukan jawaban untuk pertanyaan yang sering muncul.</p>
                 <ul>
                   <li>
                     <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#check" /></svg> Respons
@@ -201,24 +182,19 @@
                   </li>
                 </ul>
 
-                <div class="price">Mulai Rp300.000</div>
+                <div class="price"><span>Mulai</span> Rp300.000</div>
                 <div class="card-actions">
-                  <a class="consult" href="https://wa.me/628578847367">Konsultasi</a
+                  <a class="consult" href="https://wa.me/628578847367"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#wa" /></svg> Konsultasi</a
                   ><a href="#custom-order" class="btn primary wa-order"
-                    >Pesan <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg
-                  ></a>
+                    ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#bag" /></svg> Pesan</a>
                 </div>
               </div>
             </article>
             <article id="automation" class="card">
-              <div class="service-art art-3" aria-hidden="true">
-                <span
-                  ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#bolt" /></svg
-                ></span>
-              </div>
+              <div class="preview service-image"><img loading="lazy" decoding="async" src="./assets/service-3.webp" width="630" height="420" alt="" /></div>
               <div class="body">
                 <h3>Business Automation</h3>
-                <p>Automasi pekerjaan bisnis agar lebih efisien.</p>
+                <p>Hubungkan pekerjaan berulang agar tim Anda punya waktu untuk melayani pelanggan.</p>
                 <ul>
                   <li>
                     <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#check" /></svg>
@@ -230,24 +206,19 @@
                   </li>
                 </ul>
 
-                <div class="price">Mulai Rp250.000</div>
+                <div class="price"><span>Mulai</span> Rp250.000</div>
                 <div class="card-actions">
-                  <a class="consult" href="https://wa.me/628578847367">Konsultasi</a
+                  <a class="consult" href="https://wa.me/628578847367"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#wa" /></svg> Konsultasi</a
                   ><a href="#custom-order" class="btn primary wa-order"
-                    >Pesan <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg
-                  ></a>
+                    ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#bag" /></svg> Pesan</a>
                 </div>
               </div>
             </article>
             <article id="branding" class="card">
-              <div class="service-art art-4" aria-hidden="true">
-                <span
-                  ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#pen" /></svg
-                ></span>
-              </div>
+              <div class="preview service-image"><img loading="lazy" decoding="async" src="./assets/service-4.webp" width="630" height="420" alt="" /></div>
               <div class="body">
                 <h3>Graphic Design &amp; Branding</h3>
-                <p>Desain visual dan identitas merek profesional.</p>
+                <p>Buat merek Anda mudah dikenali di setiap materi promosi dan kanal digital.</p>
                 <ul>
                   <li>
                     <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#check" /></svg>
@@ -259,12 +230,11 @@
                   </li>
                 </ul>
 
-                <div class="price">Mulai Rp150.000</div>
+                <div class="price"><span>Mulai</span> Rp150.000</div>
                 <div class="card-actions">
-                  <a class="consult" href="https://wa.me/628578847367">Konsultasi</a
+                  <a class="consult" href="https://wa.me/628578847367"><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#wa" /></svg> Konsultasi</a
                   ><a href="#custom-order" class="btn primary wa-order"
-                    >Pesan <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg
-                  ></a>
+                    ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#bag" /></svg> Pesan</a>
                 </div>
               </div>
             </article>
@@ -278,14 +248,13 @@
             <h2>Produk <span>digital.</span></h2>
           </div>
           <label class="search"
-            ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#search" /></svg
-            ><input id="productSearch" type="search" placeholder="Cari produk..." aria-label="Cari produk"
+            ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#search" /></svg><input id="productSearch" type="search" placeholder="Cari produk..." aria-label="Cari produk"
           /></label>
         </div>
         <p class="results" role="status" id="productCount"></p>
         <div class="grid products">
           <article id="template" class="card">
-            <div class="preview q1" role="img" aria-label="Ilustrasi Template Website"></div>
+            <div class="preview product-image"><img loading="lazy" decoding="async" src="./assets/product-1.webp" width="660" height="440" alt="" /></div>
             <div class="body">
               <h3>Template Website</h3>
               <p>Template website profesional untuk bisnis dan personal branding.</p>
@@ -306,17 +275,14 @@
               <div class="price">Rp99.000</div>
               <div class="card-actions">
                 <button type="button" class="detail" aria-haspopup="dialog">
-                  Detail Produk
-                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg></button
+                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#eye" /></svg> Detail Produk</button
                 ><a href="#custom-order" class="btn primary full wa-order"
-                  >Pesan Sekarang
-                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow" /></svg
-                ></a>
+                  ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#bag" /></svg> Pesan Sekarang</a>
               </div>
             </div>
           </article>
           <article id="bisnis" class="card">
-            <div class="preview q2" role="img" aria-label="Ilustrasi Template Bisnis"></div>
+            <div class="preview product-image"><img loading="lazy" decoding="async" src="./assets/product-2.webp" width="660" height="440" alt="" /></div>
             <div class="body">
               <h3>Template Bisnis</h3>
               <p>Template dokumen dan perencanaan untuk kebutuhan bisnis.</p>
@@ -337,17 +303,14 @@
               <div class="price">Rp49.000</div>
               <div class="card-actions">
                 <button type="button" class="detail" aria-haspopup="dialog">
-                  Detail Produk
-                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg></button
+                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#eye" /></svg> Detail Produk</button
                 ><a href="#custom-order" class="btn primary full wa-order"
-                  >Pesan Sekarang
-                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow" /></svg
-                ></a>
+                  ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#bag" /></svg> Pesan Sekarang</a>
               </div>
             </div>
           </article>
           <article id="prompt" class="card">
-            <div class="preview q3" role="img" aria-label="Ilustrasi Prompt AI Premium"></div>
+            <div class="preview product-image"><img loading="lazy" decoding="async" src="./assets/product-3.webp" width="660" height="440" alt="" /></div>
             <div class="body">
               <h3>Prompt AI Premium</h3>
               <p>Kumpulan prompt AI untuk meningkatkan produktivitas.</p>
@@ -368,17 +331,14 @@
               <div class="price">Rp39.000</div>
               <div class="card-actions">
                 <button type="button" class="detail" aria-haspopup="dialog">
-                  Detail Produk
-                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg></button
+                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#eye" /></svg> Detail Produk</button
                 ><a href="#custom-order" class="btn primary full wa-order"
-                  >Pesan Sekarang
-                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow" /></svg
-                ></a>
+                  ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#bag" /></svg> Pesan Sekarang</a>
               </div>
             </div>
           </article>
           <article id="ebook" class="card">
-            <div class="preview q4" role="img" aria-label="Ilustrasi E-book Digital"></div>
+            <div class="preview product-image"><img loading="lazy" decoding="async" src="./assets/product-4.webp" width="660" height="440" alt="" /></div>
             <div class="body">
               <h3>E-book Digital</h3>
               <p>Panduan digital untuk belajar teknologi dan bisnis online.</p>
@@ -399,12 +359,9 @@
               <div class="price">Rp29.000</div>
               <div class="card-actions">
                 <button type="button" class="detail" aria-haspopup="dialog">
-                  Detail Produk
-                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg></button
+                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#eye" /></svg> Detail Produk</button
                 ><a href="#custom-order" class="btn primary full wa-order"
-                  >Pesan Sekarang
-                  <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow" /></svg
-                ></a>
+                  ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#bag" /></svg> Pesan Sekarang</a>
               </div>
             </div>
           </article>
@@ -471,11 +428,7 @@
           </div>
           <div class="grid three projects">
             <article data-project="web">
-              <div
-                class="preview q1"
-                role="img"
-                aria-label="Website studio arsitektur Ruang pada laptop"
-              ></div>
+              <div class="preview studio-image"><img loading="lazy" decoding="async" src="./assets/studio-1.webp" width="764" height="508" alt="Website studio arsitektur Ruang pada laptop" /></div>
               <small>Proyek konsep · Website</small>
               <h3>Ruang Studio</h3>
               <p>
@@ -483,22 +436,18 @@
                 arsitektur.
               </p>
               <a class="link" href="#web"
-                >Lihat layanan website
-                <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow" /></svg
-              ></a>
+                >Lihat layanan website</a>
             </article>
             <article data-project="chatbot">
-              <div class="preview q2" role="img" aria-label="Antarmuka asisten AI pada ponsel"></div>
+              <div class="preview studio-image"><img loading="lazy" decoding="async" src="./assets/studio-2.webp" width="764" height="508" alt="Antarmuka asisten AI pada ponsel" /></div>
               <small>Proyek konsep · Chatbot AI</small>
               <h3>Nara Assistant</h3>
               <p>Asisten percakapan untuk menjawab pertanyaan awal dan merangkum kebutuhan calon klien.</p>
               <a class="link" href="#chatbot"
-                >Lihat layanan chatbot
-                <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow" /></svg
-              ></a>
+                >Lihat layanan chatbot</a>
             </article>
             <article data-project="branding">
-              <div class="preview q3" role="img" aria-label="Kemasan dan gelas kopi bermerek Sela"></div>
+              <div class="preview studio-image"><img loading="lazy" decoding="async" src="./assets/studio-3.webp" width="764" height="508" alt="Kemasan dan gelas kopi bermerek Sela" /></div>
               <small>Proyek konsep · Branding</small>
               <h3>Sela Kopi</h3>
               <p>
@@ -506,9 +455,7 @@
                 hingga gelas.
               </p>
               <a class="link" href="#branding"
-                >Lihat layanan branding
-                <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow" /></svg
-              ></a>
+                >Lihat layanan branding</a>
             </article>
           </div>
         </div>
@@ -518,11 +465,9 @@
           <p class="eyebrow">Testimoni</p>
           <h2>Suara pelanggan.</h2>
           <div id="reviews">
-            <p>Belum ada ulasan yang dipublikasikan. Pernah bekerja sama dengan kami?</p>
+            <p>Pernah bekerja sama dengan Digital Agency? Ceritakan pengalaman Anda untuk membantu calon pelanggan memilih layanan.</p>
             <a class="link" href="mailto:markettechnology00@gmail.com?subject=Ulasan%20Digital%20Agency"
-              >Bagikan pengalaman Anda
-              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg
-            ></a>
+              >Bagikan pengalaman Anda</a>
           </div>
           <template id="reviewTemplate"
             ><figure>
@@ -544,9 +489,7 @@
             <p class="eyebrow">FAQ</p>
             <h2>Pertanyaan yang<br />sering <span>diajukan.</span></h2>
             <a class="link wa-chat" href="https://wa.me/628578847367"
-              >Tanya lewat WhatsApp
-              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#out" /></svg
-            ></a>
+              >Tanya lewat WhatsApp</a>
           </div>
           <div class="faq">
             <details>
@@ -592,6 +535,10 @@
             Ceritakan apa yang ingin Anda buat. Kami akan menghubungi Anda lewat WhatsApp untuk membahas
             langkah berikutnya.
           </p>
+          <div class="selection" hidden>
+            <img alt="" src="./assets/mark.svg" width="90" height="60" />
+            <div><span id="pickedName"></span><strong id="pickedPrice"></strong></div>
+          </div>
           <a class="link wa-chat" href="https://wa.me/628578847367"
             ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#wa" /></svg> Konsultasi
             dulu</a
@@ -643,7 +590,7 @@
             ></label>
             <p id="orderPrice" aria-live="polite" hidden></p>
             <label
-              >Detail pesanan<textarea
+              ><span class="label-line">Detail pesanan <span id="remaining" aria-hidden="true">0 / 1200</span></span><textarea
                 id="deskripsi"
                 name="deskripsi"
                 required
@@ -663,8 +610,7 @@
               kata sandi atau data pembayaran.
             </p>
             <button type="submit" class="btn primary full" disabled>
-              <span>Kirim Permintaan</span>
-              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#arrow" /></svg>
+              <svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#send" /></svg> <span>Kirim Permintaan</span>
             </button>
             <noscript
               >Aktifkan JavaScript untuk memesan, atau gunakan tautan WhatsApp di bagian kontak.</noscript
@@ -702,18 +648,16 @@
         >
         <nav aria-label="Tautan bawah">
           <a href="#about">Tentang</a><a href="#services">Layanan</a><a href="#products">Produk</a>
-          <a href="#portfolio">Portofolio</a><a href="#faq">FAQ</a><a href="#custom-order">Pesan Khusus</a>
+          <a href="#portfolio">Portofolio</a><a href="#testimonials">Testimoni</a><a href="#faq">FAQ</a><a href="#custom-order">Pesan Khusus</a>
         </nav>
       </div>
       <p>© <span id="year">2026</span> Digital Agency. Hak cipta dilindungi.</p>
     </footer>
-    <aside class="quick" aria-label="Akses cepat">
+    <aside class="quick" hidden aria-label="Akses cepat">
       <a href="#home" class="round back" aria-label="Kembali ke atas" hidden
-        ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#up" /></svg
-      ></a>
+        ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#up" /></svg></a>
       <a href="https://wa.me/628578847367" class="round wa wa-chat" aria-label="Chat WhatsApp"
-        ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#wa" /></svg
-      ></a>
+        ><svg class="icon" aria-hidden="true"><use href="./assets/icons.svg#wa" /></svg></a>
     </aside>
     <dialog id="productDialog" aria-labelledby="productTitle">
       <button class="round close" aria-label="Tutup detail">
