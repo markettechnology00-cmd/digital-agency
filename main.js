@@ -5,12 +5,24 @@
   const all = (query, root = document) => Array.from(root.querySelectorAll(query));
   const config = window.Agency;
   const reduceMotion = matchMedia("(prefers-reduced-motion: reduce)");
-  const catalog = new Map(
-    all(".card").map((card) => [$("h3", card).textContent.trim(), $(".price", card).textContent.trim()]),
-  );
-  const cardImages = new Map(
-    all(".card").map((card) => [$("h3", card).textContent.trim(), $(".preview img", card).src]),
-  );
+  // Nominal transaksi hanya bersumber dari nilai bulat pada harga promo.
+  // Harga asli dan persentase tetap di lapisan tampilan.
+  const rupiah = new Intl.NumberFormat("id-ID", { maximumFractionDigits: 0 });
+  const catalog = new Map();
+  const cardImages = new Map();
+  for (const card of all(".card")) {
+    const name = $("h3", card).textContent.trim();
+    const price = $("data.promo-price", card);
+    const nominal = Number(price.value);
+    if (!Number.isSafeInteger(nominal) || nominal <= 0) {
+      $(".wa-order", card).hidden = true;
+      continue;
+    }
+    const formatted = "Rp" + rupiah.format(nominal);
+    price.textContent = formatted;
+    catalog.set(name, formatted);
+    cardImages.set(name, $(".preview img", card).src);
+  }
   const form = $("#orderForm");
   const status = $("#formStatus");
   const select = $("#layanan");
@@ -155,13 +167,14 @@
     link.target = "_blank";
     link.rel = "noopener noreferrer";
   }
-  all(".wa-chat").forEach((link) => chat(link, "Halo Digital Agency! Saya ingin berkonsultasi."));
+  const greeting = "Halo Digital Agency! Saya ingin berkonsultasi.";
+  const askAbout = (name) =>
+    "Halo Digital Agency! Saya ingin berkonsultasi tentang " + name + " (" + catalog.get(name) + ").";
+  $("#agencyPhone").textContent = "+" + config.whatsappNumber;
+  all(".wa-chat").forEach((link) => chat(link, greeting));
   all(".consult").forEach((link) => {
     const name = $("h3", link.closest(".card")).textContent.trim();
-    chat(
-      link,
-      "Halo Digital Agency! Saya ingin berkonsultasi tentang " + name + " (" + catalog.get(name) + ").",
-    );
+    chat(link, catalog.has(name) ? askAbout(name) : greeting);
   });
   $("#productSearch").addEventListener("input", (e) => {
     const term = e.target.value.trim().toLowerCase();
@@ -251,13 +264,17 @@
   }
   function price() {
     $("#orderPrice").hidden = !select.value;
-    $("#orderPrice").textContent = select.value ? chosenPrice() : "";
+    const currentPrice = select.value ? chosenPrice() : "";
+    $("#harga").value = currentPrice;
+    $("#orderPrice").textContent = currentPrice;
+    $("#orderPrice").classList.toggle("is-promo", catalog.has(select.value));
+    chat($("#custom-order .wa-chat"), catalog.has(select.value) ? askAbout(select.value) : greeting);
     const image = cardImages.get(select.value);
     $(".selection").hidden = !image;
     if (image) {
       $(".selection img").src = image;
       $("#pickedName").textContent = select.value;
-      $("#pickedPrice").textContent = chosenPrice();
+      $("#pickedPrice").textContent = currentPrice;
     }
     countText();
     requestAnimationFrame(track);
@@ -393,6 +410,7 @@
     const order = Object.fromEntries(
       Object.keys(messages).map((name) => [name, form.elements[name].value.trim()]),
     );
+    // Ambil kembali nominal dari katalog, terlepas dari isi input tersembunyi.
     order.harga = chosenPrice();
     draft = whatsappText(order);
     next.hidden = true;

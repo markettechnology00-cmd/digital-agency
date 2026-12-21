@@ -794,44 +794,134 @@ li p {
   color: #61abff;
   width: 16px;
 }
+/* Harga promo untuk katalog dan dialog detail. */
 .price {
   margin-top: auto;
-  font-size: 1.45rem;
-  font-weight: 680;
-  letter-spacing: -0.035em;
+  padding-top: 17px;
+  border-top: 1px solid var(--line);
+  font-variant-numeric: tabular-nums;
+}
+.comparison {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px 10px;
+  font-size: .9375rem;
+}
+.comparison del {
+  color: #a7b5cf;
+  text-decoration: line-through;
+  text-decoration-color: #c8d7ee;
+  text-decoration-thickness: 1.4px;
+  font-weight: 500;
+}
+.discount {
+  font-size: .8125rem;
+  line-height: 1.35;
+  letter-spacing: -.01em;
+  font-weight: 630;
+  color: #78f1d8;
+  background: #0c413f8a;
+  border: 1px solid #36e1bb4d;
+  padding: 3px 9px;
+  border-radius: 8px;
+}
+.promo-price {
+  display: block;
+  font-size: clamp(1.8rem, 2.18vw, 2.125rem);
+  font-weight: 730;
+  line-height: 1.14;
+  margin-top: 8px;
+  letter-spacing: -.045em;
+  color: #f5faff;
 }
 .card-actions {
   display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 10px;
-  margin-top: 16px;
-  padding-top: 16px;
-  border-top: 1px solid var(--line);
+  flex-direction: column;
+  align-items: stretch;
+  gap: 5px;
+  margin-top: 19px;
 }
 .card .btn,
 .card .consult,
 .detail {
-  font-size: 14px;
   min-height: 44px;
-  padding: 10px 13px;
-  gap: 7px;
-  border-radius: 10px;
+  font-size: .9rem;
+  padding: 9px 11px;
+  gap: 8px;
+  border-radius: 12px;
 }
-.card .consult,
-.detail {
-  padding-inline: 0;
+.card .wa-order {
+  font-size: .9375rem;
+  min-height: 47px;
 }
-
-.products .card-actions {
-  padding: 0;
-  border: 0;
-  margin-top: 3px;
-  align-items: stretch;
-  flex-direction: column;
+.card-actions :is(.consult,.detail) {
+  color: #aed2ff;
+  align-self: center;
+  font-weight: 540;
 }
-.detail {
-  align-self: flex-start;
+.card-actions :is(.consult,.detail):hover {
+  background: #1636687a;
+  color: #fff;
+}
+.card .body { padding-bottom: 10px; }
+.card .body > p { line-height: 1.52; }
+.card .body ul { margin-bottom: 15px; }
+.card .body li .icon { color: #69dccc; }
+.card .preview {
+  aspect-ratio: 1.68;
+  background: #030819;
+  isolation: isolate;
+}
+.card .preview img {
+  object-fit: contain;
+  mix-blend-mode: screen;
+  padding: 6px;
+}
+.card .preview::after {
+  background: radial-gradient(ellipse at 50% 93%, #2d75e725, transparent 72%);
+}
+#bisnis .preview::after { background: radial-gradient(ellipse at 50% 93%, #0ed3aa24, transparent 72%); }
+#prompt .preview::after { background: radial-gradient(ellipse at 50% 93%, #9556ff2b, transparent 72%); }
+.card:is(:hover,:focus-within,:target) {
+  border-color: #6399ff88;
+  box-shadow: inset 0 1px 0 #bbd9ff12, 0 14px 46px #02112b7a, 0 0 20px #145ffe16;
+}
+#orderPrice.is-promo {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 6px;
+  color: #87f1d3;
+  font-size: 1.125rem;
+  line-height: 1.35;
+  font-weight: 700;
+}
+#orderPrice.is-promo::before {
+  content: "Harga promo";
+  font-size: .875rem;
+  color: #ccdaf0;
+  font-weight: 500;
+}
+.stats div:last-child strong {
+  white-space: nowrap;
+  font-size: clamp(1.48rem,2.55vw,2.45rem);
+  line-height: 1.42;
+}
+@media (max-width: 950px) {
+  .stats div:last-child strong { font-size: clamp(1.35rem,5.5vw,2.4rem); }
+}
+@media (max-width: 570px) {
+  .stats { grid-template-columns: .76fr .9fr 1.34fr; }
+  .stats div:last-child strong { font-size: clamp(1.15rem,5.7vw,1.65rem); }
+  .promo-price { font-size: 2rem; }
+  .comparison { gap: 9px 13px; }
+  .card .preview { aspect-ratio: 1.85; }
+  .card .body { padding-bottom: 11px; }
+}
+@media (forced-colors: active) {
+  .comparison del { text-decoration-color: CanvasText; }
 }
 .search {
   position: relative;
@@ -1133,6 +1223,7 @@ label small:not(:empty) {
 footer {
   padding: 62px 0 36px;
 }
+footer nav { flex-wrap: wrap; }
 footer .bar {
   height: auto;
   flex-wrap: wrap;
@@ -1227,7 +1318,7 @@ footer p {
     gap: 22px;
   }
   .grid .body {
-    padding: 24px;
+    padding: 24px 24px 10px;
   }
 
   .site-nav {
@@ -1372,7 +1463,7 @@ footer p {
     gap: 15px;
   }
   .grid .body {
-    padding: 16px;
+    padding: 16px 16px 10px;
   }
   .card h3 {
     font-size: 20px;
@@ -1451,7 +1542,7 @@ footer p {
     grid-template-columns: 1fr;
   }
   .grid .body {
-    padding: 23px;
+    padding: 22px 22px 10px;
   }
   .card h3 {
     font-size: 23px;
@@ -1577,9 +1668,6 @@ html:has(dialog[open]) { overflow: hidden; }
 }
 .card:focus-within { border-color: var(--blue); }
 .card .preview { border-bottom: 1px solid var(--line); }
-.card .price span { font-size: .9rem; font-weight: 500; letter-spacing: -.02em; color: var(--muted); }
-.products .card-actions { margin-top: 8px; }
-.products .btn { min-height: 47px; }
 .projects article, .reasons article, .steps li, .stats div, #reviews figure {
   transition: transform .28s, border-color .28s;
 }
@@ -1636,8 +1724,6 @@ input, select, textarea { transition: border-color .2s, box-shadow .2s, backgrou
 html { scrollbar-gutter: stable; }
 @media (min-width: 1061px) and (max-width: 1210px) {
   .card .btn { padding-inline: 10px; }
-  .card .consult { gap: 4px; }
-  .card .consult .icon { display: none; }
   .services .body li { font-size: .8125rem; }
 }
 @media (min-width: 571px) and (max-width: 700px) {
@@ -1704,7 +1790,7 @@ html { scrollbar-gutter: stable; }
     min-height: 2.5em;
   }
   .card .body > p {
-    min-height: 4.8em;
+    min-height: 4.56em;
   }
   .card .body > ul { margin-top: auto; padding-top: 15px; }
   .card .body > .price { margin-top: 0; }

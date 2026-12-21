@@ -1,6 +1,6 @@
 // Konfigurasi publik. Hak baca dan ubah pesanan harus dibatasi di Supabase.
 window.Agency = Object.freeze({
-  whatsappNumber: "628578847367",
+  whatsappNumber: "6285788847367",
   supabaseUrl: "https://gesuufdoldlezdgythwr.supabase.co",
   supabaseKey: "sb_publishable_w-KBjGnv2ZB9fiamUFMQyA_3g2Qj1rk",
   web3formsKey: "74437d36-2bfc-4ef7-b4c6-770d262407c4",
