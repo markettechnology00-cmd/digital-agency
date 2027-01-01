@@ -35,7 +35,7 @@ The `monthly_quota` values are currently NULL. Do not enable paid task execution
 - Task and workflow queue lifecycle, retries, lease recovery, and workspace-scoped claim functions.
 - Workflow graph validation checks node/edge references, duplicate node IDs, cycles, entitlement, plan agent limit, and quota.
 - Edge Functions derive the acting user from the verified JWT rather than trusting a user ID from the request body.
-- Frontend supports multi-agent ordered workflow drafts, reordering, a local no-cost pipeline preview, workspace-scoped workflow status controls for owners/admins, subscription / enabled-agent status, workflow-run history, task history, and a safe integration-status panel that never requests secret columns.
+- Frontend supports multi-agent ordered workflow drafts, reordering, a local no-cost pipeline preview, workspace-scoped workflow status controls for owners/admins, subscription / enabled-agent status, 60-second auto-refresh while the tab is visible, workflow-run history, task history, and a safe integration-status panel that never requests secret columns.
 - GitHub Pages deployment for the latest frontend changes completed successfully.
 
 ## Not enabled / intentionally deferred
