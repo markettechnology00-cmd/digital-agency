@@ -33,7 +33,7 @@ The `monthly_quota` values are currently NULL. Do not enable paid task execution
 - Task and workflow queue lifecycle, retries, lease recovery, and workspace-scoped claim functions.
 - Workflow graph validation checks node/edge references, duplicate node IDs, cycles, entitlement, plan agent limit, and quota.
 - Edge Functions derive the acting user from the verified JWT rather than trusting a user ID from the request body.
-- Frontend supports multi-agent ordered workflow drafts and displays subscription / enabled-agent status.
+- Frontend supports multi-agent ordered workflow drafts, reordering, workspace-scoped workflow status controls for owners/admins, subscription / enabled-agent status, workflow-run history, task history, and a safe integration-status panel that never requests secret columns.
 - GitHub Pages deployment for the latest frontend changes completed successfully.
 
 ## Not enabled / intentionally deferred
@@ -43,7 +43,9 @@ The `monthly_quota` values are currently NULL. Do not enable paid task execution
 - SMTP provider: still using Supabase's default email service; user has deferred paid services until February 2027.
 - Social-platform OAuth and external editing integrations: not connected; require provider-specific review and credentials.
 - Leaked Password Protection: Supabase security advisor reports this is disabled; enable in the Supabase Auth security settings before production.
-- Production end-to-end test: pending successful email confirmation and login, then test workflow drafts with a real authenticated session.
+- Frontend JavaScript syntax check passed; GitHub Pages deployment for the monitoring update completed successfully.
+- Authenticated end-to-end regression test of workflow status updates and the new history/integration panels is still pending a user-side refresh/session check.
+- Production end-to-end execution test remains blocked until subscription/quota configuration and AI provider approval are complete.
 
 ## Migration inventory
 
