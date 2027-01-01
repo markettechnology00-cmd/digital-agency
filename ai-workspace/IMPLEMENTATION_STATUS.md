@@ -31,7 +31,7 @@ The `monthly_quota` values are currently NULL. Do not enable paid task execution
 - Integration table column grants hardened: authenticated users can read display fields only; `secret_reference`, `metadata`, and `external_account_id` are not readable.
 - Worker RPCs use service-role-only execution grants.
 - `enqueue_agent_task` subscription row assignment corrected (`SELECT s.* INTO sub_row`).
-- Granted the worker only the required read columns on workspace membership, subscription, entitlement, agent catalog, and workflow tables; secret-bearing integrations columns remain inaccessible.
+- Granted the worker only the required read columns on subscriptions, entitlements, agent catalog, and workflows; workspace membership remains read through the authenticated user client. Secret-bearing integrations columns remain inaccessible.
 - Task and workflow queue lifecycle, retries, lease recovery, and workspace-scoped claim functions.
 - Workflow graph validation checks node/edge references, duplicate node IDs, cycles, entitlement, plan agent limit, and quota.
 - Edge Functions derive the acting user from the verified JWT rather than trusting a user ID from the request body.
@@ -54,7 +54,7 @@ The `monthly_quota` values are currently NULL. Do not enable paid task execution
 
 ## Migration inventory
 
-The Supabase database reports these 24 applied migrations. The first 21 SQL source files are not currently present in this repository, so they remain an inventory rather than a restorable migration bundle. Migrations 22–24 have their SQL source saved in this repository.
+The Supabase database reports these 25 applied migrations. The first 21 SQL source files are not currently present in this repository, so they remain an inventory rather than a restorable migration bundle. Migrations 22–25 have their SQL source saved in this repository.
 
 1. `20270101093342_harden_task_submission_and_add_fk_indexes`
 2. `20270101093802_add_secure_agent_task_queue_worker_rpcs`
@@ -80,6 +80,7 @@ The Supabase database reports these 24 applied migrations. The first 21 SQL sour
 22. `20270101110000_restrict_integration_sensitive_column_reads`
 23. `20270101140308_fix_agent_task_subscription_row_assignment`
 24. `20270101140345_grant_worker_minimal_read_columns`
+25. `20270101140624_remove_unneeded_worker_membership_read`
 
 ## Operational safety
 
