@@ -18,7 +18,7 @@ const member=()=>members.find(m=>m.workspace_id===$('workspaces').value);
 function renderNodeDrafts(){
  const host=$('workflowNodes');
  if(!nodeDrafts.length){host.innerHTML='<div class="item muted">Belum ada agent. Tambahkan minimal satu agent.</div>';return}
- host.innerHTML=nodeDrafts.map((n,i)=>'<div class="item"><div class="row"><strong>'+(i+1)+'. '+esc(n.label)+'</strong><button class="secondary" type="button" data-remove-node="'+i+'">Hapus</button></div><small>Node '+esc(n.id.slice(-8))+(i<nodeDrafts.length-1?' → '+esc(nodeDrafts[i+1].label):' · Tahap terakhir')+'</small></div>').join('');
+ host.innerHTML=nodeDrafts.map((n,i)=>'<div class="item"><div class="row"><strong>'+(i+1)+'. '+esc(n.label)+'</strong><span><button class="secondary" type="button" data-move-node="'+i+'" data-dir="-1" '+(i===0?'disabled':'')+'>↑</button> <button class="secondary" type="button" data-move-node="'+i+'" data-dir="1" '+(i===nodeDrafts.length-1?'disabled':'')+'>↓</button> <button class="secondary" type="button" data-remove-node="'+i+'">Hapus</button></span></div><small>Node '+esc(n.id.slice(-8))+(i<nodeDrafts.length-1?' → '+esc(nodeDrafts[i+1].label):' · Tahap terakhir')+'</small></div>').join('');
 }
 $('addNode').onclick=()=>{
  const code=$('agentChoice').value,agent=agents.find(a=>a.code===code);
@@ -28,8 +28,10 @@ $('addNode').onclick=()=>{
  renderNodeDrafts();message('appMsg','Agent ditambahkan ke pipeline draft.','good');
 };
 $('workflowNodes').addEventListener('click',e=>{
- const b=e.target.closest('[data-remove-node]');if(!b)return;
- nodeDrafts.splice(Number(b.dataset.removeNode),1);renderNodeDrafts();
+ const move=e.target.closest('[data-move-node]');
+ if(move){const i=Number(move.dataset.moveNode),j=i+Number(move.dataset.dir);if(j>=0&&j<nodeDrafts.length){[nodeDrafts[i],nodeDrafts[j]]=[nodeDrafts[j],nodeDrafts[i]];renderNodeDrafts()}return}
+ const remove=e.target.closest('[data-remove-node]');if(!remove)return;
+ nodeDrafts.splice(Number(remove.dataset.removeNode),1);renderNodeDrafts();
 });
 
 async function loadData(){
