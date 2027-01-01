@@ -30,6 +30,8 @@ The `monthly_quota` values are currently NULL. Do not enable paid task execution
 - RLS policies for workspace-isolated reads and workflow writes.
 - Integration table column grants hardened: authenticated users can read display fields only; `secret_reference`, `metadata`, and `external_account_id` are not readable.
 - Worker RPCs use service-role-only execution grants.
+- `enqueue_agent_task` subscription row assignment corrected (`SELECT s.* INTO sub_row`).
+- Granted the worker only the required read columns on workspace membership, subscription, entitlement, agent catalog, and workflow tables; secret-bearing integrations columns remain inaccessible.
 - Task and workflow queue lifecycle, retries, lease recovery, and workspace-scoped claim functions.
 - Workflow graph validation checks node/edge references, duplicate node IDs, cycles, entitlement, plan agent limit, and quota.
 - Edge Functions derive the acting user from the verified JWT rather than trusting a user ID from the request body.
@@ -44,12 +46,15 @@ The `monthly_quota` values are currently NULL. Do not enable paid task execution
 - Social-platform OAuth and external editing integrations: not connected; require provider-specific review and credentials.
 - Leaked Password Protection: Supabase security advisor reports this is disabled; enable in the Supabase Auth security settings before production.
 - Frontend JavaScript syntax check passed; GitHub Pages deployment for the monitoring update completed successfully.
-- Authenticated end-to-end regression test of workflow status updates and the new history/integration panels is still pending a user-side refresh/session check.
+- Rollback-only database end-to-end tests passed for agent task enqueue → claim → complete and workflow enqueue → claim → complete using mock-only result payloads; all temporary test data and quota changes were rolled back.
+- Authenticated-role dashboard read checks passed for workspace, agent catalog, subscriptions, entitlements, workflows, task history, workflow-run history, and safe integration display columns.
+- Service-role read checks passed for the minimal worker columns; task and workflow queue RPC execution remains service-role-only.
+- Browser-side regression check of workflow status controls and the new history/integration panels is still pending a user-side refresh/session check.
 - Production end-to-end execution test remains blocked until subscription/quota configuration and AI provider approval are complete.
 
 ## Migration inventory
 
-The Supabase database reports these 22 applied migrations. The first 21 SQL source files are not currently present in this repository, so they remain an inventory rather than a restorable migration bundle. Migration 22 has its SQL source saved in this repository.
+The Supabase database reports these 24 applied migrations. The first 21 SQL source files are not currently present in this repository, so they remain an inventory rather than a restorable migration bundle. Migrations 22–24 have their SQL source saved in this repository.
 
 1. `20270101093342_harden_task_submission_and_add_fk_indexes`
 2. `20270101093802_add_secure_agent_task_queue_worker_rpcs`
@@ -73,6 +78,8 @@ The Supabase database reports these 22 applied migrations. The first 21 SQL sour
 20. `20270101102816_harden_rls_event_trigger_search_path`
 21. `20270101102907_count_unique_agents_for_workflow_plan_limit`
 22. `20270101110000_restrict_integration_sensitive_column_reads`
+23. `20270101140308_fix_agent_task_subscription_row_assignment`
+24. `20270101140345_grant_worker_minimal_read_columns`
 
 ## Operational safety
 
