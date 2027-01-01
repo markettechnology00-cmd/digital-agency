@@ -35,7 +35,7 @@ The `monthly_quota` values are currently NULL. Do not enable paid task execution
 - Task and workflow queue lifecycle, retries, lease recovery, and workspace-scoped claim functions.
 - Workflow graph validation checks node/edge references, duplicate node IDs, cycles, entitlement, plan agent limit, and quota.
 - Edge Functions derive the acting user from the verified JWT rather than trusting a user ID from the request body.
-- Frontend supports multi-agent ordered workflow drafts, reordering, workspace-scoped workflow status controls for owners/admins, subscription / enabled-agent status, workflow-run history, task history, and a safe integration-status panel that never requests secret columns.
+- Frontend supports multi-agent ordered workflow drafts, reordering, a local no-cost pipeline preview, workspace-scoped workflow status controls for owners/admins, subscription / enabled-agent status, workflow-run history, task history, and a safe integration-status panel that never requests secret columns.
 - GitHub Pages deployment for the latest frontend changes completed successfully.
 
 ## Not enabled / intentionally deferred
@@ -44,7 +44,7 @@ The `monthly_quota` values are currently NULL. Do not enable paid task execution
 - Payment gateway and subscription webhooks: not configured.
 - SMTP provider: still using Supabase's default email service; user has deferred paid services until February 2027.
 - Social-platform OAuth and external editing integrations: not connected; require provider-specific review and credentials.
-- Leaked Password Protection: Supabase security advisor reports this is disabled; enable in the Supabase Auth security settings before production.
+- Leaked Password Protection: disabled. Supabase documentation says this feature requires the Pro plan or above; the current project organization is on the Free plan. Do not upgrade or incur costs without approval. Reference: https://supabase.com/docs/guides/auth/password-security.
 - Frontend JavaScript syntax check passed; GitHub Pages deployment for the monitoring update completed successfully.
 - Rollback-only database end-to-end tests passed for agent task enqueue → claim → complete and workflow enqueue → claim → complete using mock-only result payloads; all temporary test data and quota changes were rolled back.
 - Authenticated-role dashboard read checks passed for workspace, agent catalog, subscriptions, entitlements, workflows, task history, workflow-run history, and safe integration display columns.
