@@ -28,6 +28,7 @@ The `monthly_quota` values are currently NULL. Do not enable paid task execution
 
 - Workspace membership and profile creation on Auth signup.
 - RLS policies for workspace-isolated reads and workflow writes.
+- Integration table column grants hardened: authenticated users can read display fields only; `secret_reference`, `metadata`, and `external_account_id` are not readable.
 - Worker RPCs use service-role-only execution grants.
 - Task and workflow queue lifecycle, retries, lease recovery, and workspace-scoped claim functions.
 - Workflow graph validation checks node/edge references, duplicate node IDs, cycles, entitlement, plan agent limit, and quota.
@@ -46,7 +47,7 @@ The `monthly_quota` values are currently NULL. Do not enable paid task execution
 
 ## Migration inventory
 
-The Supabase database reports these 21 applied migrations. The SQL source files are not currently present in this repository, so this list is an inventory, not a restorable migration bundle.
+The Supabase database reports these 22 applied migrations. The first 21 SQL source files are not currently present in this repository, so they remain an inventory rather than a restorable migration bundle. Migration 22 has its SQL source saved in this repository.
 
 1. `20270101093342_harden_task_submission_and_add_fk_indexes`
 2. `20270101093802_add_secure_agent_task_queue_worker_rpcs`
@@ -69,6 +70,7 @@ The Supabase database reports these 21 applied migrations. The SQL source files 
 19. `20270101102716_fix_workflow_cycle_detection_walk_origin`
 20. `20270101102816_harden_rls_event_trigger_search_path`
 21. `20270101102907_count_unique_agents_for_workflow_plan_limit`
+22. `20270101110000_restrict_integration_sensitive_column_reads`
 
 ## Operational safety
 
