@@ -1,0 +1,78 @@
+# AI Workspace — Implementation Notes
+
+Last reviewed: 2027-01-01
+
+## Current architecture
+
+- Frontend: static GitHub Pages at `/ai-workspace/`.
+- Backend: Supabase project `olywfeourctsanwiudfz` (Singapore region).
+- Auth: Supabase email/password; email confirmation is enabled.
+- Database: public workspace, membership, profile, plan, subscription, agent entitlement, quota, task, workflow, integration, and activity-log tables. RLS is enabled on all reviewed public tables.
+- Edge Functions:
+  - `submit-task` — active, JWT verification enabled.
+  - `start-workflow` — active, JWT verification enabled.
+  - `run-ai-worker` — active, JWT verification enabled; intentionally returns `AI_WORKER_NOT_CONFIGURED` until the provider and budget are explicitly configured.
+
+## Plans stored in the database
+
+| Plan | Monthly price | Agent limit |
+|---|---:|---:|
+| Starter | $10 | 1 |
+| Pro | $25 | 3 |
+| Business | $50 | 5 |
+| Pro Business | $100 | 10 |
+
+The `monthly_quota` values are currently NULL. Do not enable paid task execution until quota values and the cost model are approved and configured.
+
+## Completed technical foundations
+
+- Workspace membership and profile creation on Auth signup.
+- RLS policies for workspace-isolated reads and workflow writes.
+- Worker RPCs use service-role-only execution grants.
+- Task and workflow queue lifecycle, retries, lease recovery, and workspace-scoped claim functions.
+- Workflow graph validation checks node/edge references, duplicate node IDs, cycles, entitlement, plan agent limit, and quota.
+- Edge Functions derive the acting user from the verified JWT rather than trusting a user ID from the request body.
+- Frontend supports multi-agent ordered workflow drafts and displays subscription / enabled-agent status.
+- GitHub Pages deployment for the latest frontend changes completed successfully.
+
+## Not enabled / intentionally deferred
+
+- AI provider execution: requires an approved provider, API key, model, output limits, and cost budget. Do not enable without explicit budget approval.
+- Payment gateway and subscription webhooks: not configured.
+- SMTP provider: still using Supabase's default email service; user has deferred paid services until February 2027.
+- Social-platform OAuth and external editing integrations: not connected; require provider-specific review and credentials.
+- Leaked Password Protection: Supabase security advisor reports this is disabled; enable in the Supabase Auth security settings before production.
+- Production end-to-end test: pending successful email confirmation and login, then test workflow drafts with a real authenticated session.
+
+## Migration inventory
+
+The Supabase database reports these 21 applied migrations. The SQL source files are not currently present in this repository, so this list is an inventory, not a restorable migration bundle.
+
+1. `20270101093342_harden_task_submission_and_add_fk_indexes`
+2. `20270101093802_add_secure_agent_task_queue_worker_rpcs`
+3. `20270101093830_add_agent_task_lease_recovery`
+4. `20270101093908_restrict_workflow_updates_to_workspace_admins`
+5. `20270101093947_add_agent_queue_partial_indexes`
+6. `20270101094001_remove_duplicate_agent_queue_index`
+7. `20270101094204_tighten_catalog_table_grants`
+8. `20270101094213_add_billing_and_workflow_integrity_constraints`
+9. `20270101094309_audit_agent_worker_task_lifecycle`
+10. `20270101094453_add_secure_workflow_run_submission`
+11. `20270101094513_enforce_workflow_subscription_and_plan_limits`
+12. `20270101094617_harden_workflow_graph_and_updated_timestamps`
+13. `20270101094655_index_workflow_run_workspace_foreign_key`
+14. `20270101094703_remove_duplicate_period_constraints`
+15. `20270101095604_add_workflow_run_worker_lifecycle`
+16. `20270101102449_move_rls_helper_private_and_add_workspace_scoped_claims`
+17. `20270101102539_reserve_quota_units_for_workflow_nodes`
+18. `20270101102703_fix_workflow_cycle_check_variable_ambiguity`
+19. `20270101102716_fix_workflow_cycle_detection_walk_origin`
+20. `20270101102816_harden_rls_event_trigger_search_path`
+21. `20270101102907_count_unique_agents_for_workflow_plan_limit`
+
+## Operational safety
+
+- Never place a Supabase service-role key in frontend code.
+- Keep Edge Function JWT verification enabled.
+- Do not enable the AI worker while provider secrets or a cost budget are absent.
+- Do not mark the platform production-ready until auth, billing, quota, integrations, security settings, and end-to-end tests are complete.
